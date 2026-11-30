@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oferta, która składa się sama — demo | aiforbusiness24</title>
+<meta name="description" content="Wpisz kilka danych, a oferta z wyceną w widełkach składa się sama i od razu trafia do klienta. Widzisz, czy ją otworzył. Demo AI for Business 24.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Oferta, która składa się sama — demo">
+<meta property="og:description" content="Klient dostaje wycenę od razu, a Ty widzisz, czy ją otworzył.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Demo generatora ofert (30.11.2026) — do rolki 06 „Oferta składa się sama” (CTA OFERTA).
+   Symulacja w przeglądarce: formularz → oferta składa się pozycja po pozycji → wysyłka → klient otwiera,
+   a w telefonie klienta można kliknąć „Akceptuję” / „Umów oględziny”. Cenniki przykładowe. Bez API i kosztów. */
+:root { --tlo: #f5f5f7; --karta: #fff; --ink: #1d1d1f; --szary: #86868b; --linia: #e8e8ed; --nieb: #0a84ff; --fiolet: #bf5af2; --ok: #30a46c; --ostrz: #ff9f0a; --czer: #ff3b30; --noc: #111114; --grad: linear-gradient(100deg, #0a84ff, #5e5ce6 40%, #bf5af2 75%, #ff375f) }
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; background: var(--tlo); color: var(--ink); font: 15px/1.45 Inter, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased }
+.wrap { max-width: 1220px; margin: 0 auto; padding: 24px 16px 40px }
+button { font: inherit; cursor: pointer }
+.mono { font-family: "JetBrains Mono", monospace }
+
+.top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
+.logo { width: 44px; height: 44px; border-radius: 13px; background: var(--noc); color: #fff; display: grid; place-items: center; font: 800 20px Inter, sans-serif; letter-spacing: -.04em; box-shadow: 0 8px 24px rgba(10,132,255,.35), 0 0 0 1px rgba(191,90,242,.35) }
+.tytul b { display: block; font-size: 20px; letter-spacing: -.02em }
+.tytul small { color: var(--szary); font-size: 13px }
+.demo { margin-left: auto; font-size: 12px; font-weight: 700; color: #6e3bd1; background: #f1e9ff; padding: 6px 12px; border-radius: 99px }
+
+.kpi { margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px }
+.kpi div { background: var(--karta); border-radius: 20px; padding: 14px 16px; box-shadow: 0 1px 0 var(--linia) }
+.kpi span { color: var(--szary); font-size: 12px; font-weight: 600 }
+.kpi b { display: block; font: 700 24px/1.25 "JetBrains Mono", monospace; letter-spacing: -.03em; margin-top: 2px; transition: color .3s }
+.kpi .zle b { color: var(--czer) } .kpi .dobrze b { color: var(--ok) }
+@media (max-width: 640px) { .kpi { grid-template-columns: 1fr 1fr } .kpi div:last-child { grid-column: 1 / -1 } .kpi b { font-size: 19px } }
+
+.uklad { margin-top: 14px; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr) 380px; align-items: start }
+@media (max-width: 960px) { .uklad { grid-template-columns: 1fr } }
+.lewa, .prawa { display: flex; flex-direction: column; gap: 14px; min-width: 0 }
+.karta { background: var(--karta); border-radius: 24px; padding: 18px; box-shadow: 0 1px 0 var(--linia), 0 18px 40px rgba(0,0,0,.04) }
+.karta h3 { margin: 0 0 2px; font-size: 18px; letter-spacing: -.01em }
+.karta .pod { color: var(--szary); font-size: 13px; margin-bottom: 14px }
+
+/* formularz */
+.pola { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px }
+@media (max-width: 640px) { .pola { grid-template-columns: 1fr } }
+.pole label { display: block; font-size: 12px; font-weight: 700; color: var(--szary); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px }
+.pole input[type=text], .pole select { width: 100%; border: 1px solid var(--linia); border-radius: 12px; padding: 11px 12px; font: inherit; background: #fafafa; min-width: 0 }
+.segm { display: flex; background: #f0f0f3; border-radius: 12px; padding: 3px; gap: 3px }
+.segm button { flex: 1; border: 0; background: none; border-radius: 9px; padding: 8px 4px; font-weight: 700; font-size: 13px; color: #515154 }
+.segm button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,.12) }
+.suwak { display: flex; align-items: center; gap: 12px }
+.suwak input { flex: 1; accent-color: #5e5ce6 }
+.suwak b { font: 700 18px "JetBrains Mono", monospace; min-width: 74px; text-align: right }
+.opcje { display: flex; flex-wrap: wrap; gap: 8px }
+.opcje label { display: flex; align-items: center; gap: 6px; background: #f5f5f7; padding: 7px 12px; border-radius: 99px; font-size: 13px; font-weight: 600; cursor: pointer; text-transform: none; letter-spacing: 0; color: var(--ink); margin: 0 }
+.akcje { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; align-items: center }
+.btn { border: 0; border-radius: 99px; padding: 12px 18px; font-weight: 700; font-size: 14px; background: #eef0f4; color: var(--ink); transition: transform .12s, opacity .2s }
+.btn:hover { transform: translateY(-1px) }
+.btn:disabled { opacity: .45; cursor: default; transform: none }
+.btn.glowny { background: var(--noc); color: #fff }
+.btn.gra { background: var(--grad); color: #fff }
+.btn.ok { background: var(--ok); color: #fff }
+.akcje small { color: var(--szary); font-size: 12px }
+
+/* oferta */
+.oferta { position: relative; overflow: hidden }
+.of-g { display: flex; align-items: flex-start; gap: 12px }
+.of-g .ik { width: 44px; height: 44px; border-radius: 12px; background: #f2f2f6; display: grid; place-items: center; font-size: 22px; flex: none }
+.of-g b { display: block; font-size: 18px; letter-spacing: -.01em }
+.of-g span { color: var(--szary); font-size: 13px }
+.of-nr { margin-left: auto; text-align: right; font-size: 12px; color: var(--szary) }
+.poz { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 14px; background: #f7f7f9; margin-top: 8px; animation: wej .35s ease both }
+.poz .v { width: 22px; height: 22px; border-radius: 22px; background: var(--ok); color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 800; flex: none }
+.poz .t { flex: 1; font-weight: 600; font-size: 14px; min-width: 0 }
+.poz .t small { display: block; color: var(--szary); font-weight: 500; font-size: 12px }
+.poz .k { font: 700 13.5px "JetBrains Mono", monospace; white-space: nowrap; color: #444 }
+.szkic { height: 46px; border-radius: 14px; background: linear-gradient(90deg, #f3f3f6 0%, #ebebf0 50%, #f3f3f6 100%); background-size: 200% 100%; margin-top: 8px; animation: blysk 1.1s linear infinite }
+@keyframes blysk { to { background-position: -200% 0 } }
+.suma { margin-top: 14px; padding: 16px 18px; border-radius: 18px; background: var(--noc); color: #fff; display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
+.suma span { color: #a1a1a6; font-size: 12px; font-weight: 600; display: block }
+.suma b { font: 700 28px "JetBrains Mono", monospace; letter-spacing: -.03em }
+.suma i { margin-left: auto; width: 6px; height: 54px; border-radius: 6px; background: var(--grad) }
+.uwagi { margin-top: 10px; color: var(--szary); font-size: 12px; line-height: 1.5 }
+.pusto { color: var(--szary); text-align: center; padding: 34px 12px; font-size: 14px }
+.pusto b { display: block; font-size: 34px; margin-bottom: 6px }
+.znacznik { position: absolute; top: 16px; right: 16px; font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 99px; background: #e3f6ec; color: var(--ok); animation: wej .3s ease }
+@media (max-width: 640px) { .poz { flex-wrap: wrap } .poz .k { width: 100%; padding-left: 32px } .suma b { font-size: 22px } .znacznik { position: static; display: inline-block; margin-bottom: 10px } .of-nr { display: none } }
+.oferta.skladam { box-shadow: 0 0 0 3px #5e5ce6, 0 18px 40px rgba(0,0,0,.04) }
+
+/* teraz + telefon */
+.teraz { background: var(--noc); color: #fff; border-radius: 24px; padding: 16px 18px; min-height: 92px }
+.teraz .g { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 800; letter-spacing: .06em; color: #a1a1a6 }
+.teraz .g i { width: 8px; height: 8px; border-radius: 8px; background: #48484a }
+.teraz.aktywny .g i { background: #30d158; box-shadow: 0 0 0 4px rgba(48,209,88,.2); animation: miga 1s infinite }
+@keyframes miga { 50% { opacity: .35 } }
+.teraz p { margin: 8px 0 0; font-size: 15px; line-height: 1.4 }
+.tel { background: #000; border-radius: 40px; padding: 10px; box-shadow: 0 24px 60px rgba(0,0,0,.2), inset 0 0 0 2px #2c2c2e }
+.ekran { position: relative; background: #f2f2f7; border-radius: 32px; height: 470px; overflow: hidden; display: flex; flex-direction: column }
+.wysp { width: 96px; height: 26px; border-radius: 20px; background: #000; margin: 8px auto 0; flex: none }
+.czat-g { text-align: center; padding: 8px 0 10px; border-bottom: 1px solid #e0e0e5; background: #f9f9fb; flex: none }
+.czat-g .av { width: 38px; height: 38px; border-radius: 38px; margin: 0 auto 2px; background: linear-gradient(135deg, var(--nieb), var(--fiolet)); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 14px }
+.czat-g b { font-size: 13px } .czat-g span { display: block; font-size: 11px; color: var(--szary) }
+.czat { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px }
+.dym { max-width: 90%; padding: 9px 12px; border-radius: 18px; font-size: 13.5px; line-height: 1.38; background: #e5e5ea; align-self: flex-start; border-bottom-left-radius: 6px; animation: wej .3s ease }
+.dym small { display: block; color: var(--szary); font-size: 10.5px; margin-top: 4px }
+.dym.ja { align-self: flex-end; background: #34c759; color: #fff; border-bottom-left-radius: 18px; border-bottom-right-radius: 6px }
+.dym.ja small { color: rgba(255,255,255,.75) }
+.mini { margin-top: 8px; background: #fff; border-radius: 14px; padding: 10px 12px; font-size: 12.5px }
+.mini b { display: block; font-size: 13.5px }
+.mini .w { font: 700 17px "JetBrains Mono", monospace; letter-spacing: -.02em; margin: 4px 0 8px }
+.mini .bb { display: flex; gap: 6px }
+.mini button { flex: 1; border: 0; border-radius: 10px; padding: 8px 6px; font-weight: 700; font-size: 12px }
+.mini .tak { background: var(--ok); color: #fff } .mini .ogl { background: #e6f1ff; color: var(--nieb) }
+.mini button:disabled { opacity: .5; cursor: default }
+.pusty { margin: auto; color: var(--szary); font-size: 13px; text-align: center; padding: 0 20px }
+.powiad { position: absolute; left: 10px; right: 10px; top: 40px; background: rgba(255,255,255,.97); border-radius: 18px; padding: 10px 12px; box-shadow: 0 10px 30px rgba(0,0,0,.18); display: flex; gap: 10px; align-items: center; font-size: 12.5px; animation: zgory .4s cubic-bezier(.2,1.3,.4,1) }
+.powiad .lg { width: 34px; height: 34px; border-radius: 9px; background: var(--noc); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 14px; flex: none }
+.powiad b { display: block; font-size: 13px }
+@keyframes zgory { from { transform: translateY(-80px); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes wej { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+.podtel { text-align: center; color: var(--szary); font-size: 12px; margin-top: 8px }
+
+/* oś */
+.os { position: relative; padding-left: 22px; max-height: 300px; overflow-y: auto }
+.os::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--nieb), var(--fiolet)); opacity: .35 }
+.zd { position: relative; padding: 0 0 12px; animation: wej .3s ease }
+.zd::before { content: ""; position: absolute; left: -20px; top: 4px; width: 12px; height: 12px; border-radius: 12px; background: #fff; border: 3px solid var(--nieb) }
+.zd.ok::before { border-color: var(--ok) } .zd.fiol::before { border-color: var(--fiolet) } .zd.pom::before { border-color: var(--ostrz) }
+.zd .d { font-size: 11px; font-weight: 700; color: var(--szary); font-family: "JetBrains Mono", monospace }
+.zd .t { font-size: 13.5px }
+
+.cta { margin-top: 18px; background: linear-gradient(100deg, #0a84ff14, #bf5af214); border: 1px solid #e2d9fb; border-radius: 22px; padding: 18px 20px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap }
+.cta p { margin: 0; flex: 1; min-width: 240px }
+.cta a { text-decoration: none }
+.stopka { margin-top: 18px; text-align: center; color: var(--szary); font-size: 12px }
+.stopka a { color: var(--nieb) }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo">ai</div>
+    <div class="tytul"><b>Oferta, która składa się sama</b><small>Przykładowa firma remontowa z wymyślonym cennikiem</small></div>
+    <span class="demo">DEMO · aiforbusiness24</span>
+  </header>
+
+  <section class="kpi" aria-label="Porównanie">
+    <div class="zle"><span>Zwykle: od zapytania do wyceny</span><b>2–3 dni</b></div>
+    <div class="dobrze"><span>Z automatem</span><b id="kpiCzas">—</b></div>
+    <div><span>Status oferty</span><b id="kpiStatus">nie wysłana</b></div>
+  </section>
+
+  <div class="uklad">
+    <div class="lewa">
+      <section class="karta">
+        <h3>1. Wpisz podstawowe dane</h3>
+        <div class="pod">Tyle, ile wiesz po pierwszej rozmowie z klientem. Resztę dolicza cennik firmy.</div>
+        <div class="pola">
+          <div class="pole"><label for="usluga">Usługa</label>
+            <select id="usluga">
+              <option value="lazienka">Remont łazienki</option>
+              <option value="malowanie">Malowanie mieszkania</option>
+              <option value="podloga">Podłogi (panele / deska)</option>
+            </select>
+          </div>
+          <div class="pole"><label for="klient">Klient</label><input type="text" id="klient" value="Jan Kowalski" maxlength="40"></div>
+          <div class="pole"><label>Powierzchnia</label><div class="suwak"><input type="range" id="m2" min="3" max="20" step="1" value="6"><b id="m2Txt">6 m²</b></div></div>
+          <div class="pole"><label>Standard</label><div class="segm" id="standard"><button data-s="eko">Ekonomiczny</button><button data-s="sredni" class="on">Średni</button><button data-s="premium">Premium</button></div></div>
+          <div class="pole" style="grid-column: 1 / -1"><label>Dodatki</label><div class="opcje" id="opcje"></div></div>
+        </div>
+        <div class="akcje">
+          <button class="btn gra" id="generuj">⚡ Złóż ofertę</button>
+          <button class="btn ok" id="wyslij" disabled>Wyślij klientowi →</button>
+          <button class="btn" id="reset">↺ Od nowa</button>
+          <small id="stoper"></small>
+        </div>
+      </section>
+
+      <section class="karta oferta" id="oferta">
+        <div class="pusto" id="pusto"><b>📄</b>Tu pojawi się oferta. Kliknij „Złóż ofertę”.</div>
+        <div id="dok" hidden>
+          <div class="of-g"><div class="ik">📄</div><div><b id="ofTytul">Oferta</b><span id="ofDla">dla</span></div><div class="of-nr"><span class="mono" id="ofNr">OF/11/031</span><br><span id="ofData"></span></div></div>
+          <div id="pozycje"></div>
+          <div class="suma" id="suma" hidden><div><span>Wycena w widełkach (brutto, z materiałami)</span><b id="sumaTxt">—</b></div><i></i></div>
+          <div class="uwagi" id="uwagi" hidden>Dokładna cena po bezpłatnych oględzinach. Termin rozpoczęcia: najbliższy wolny w kalendarzu firmy. Oferta ważna 14 dni.</div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="prawa">
+      <div class="teraz" id="teraz"><div class="g"><i></i>SYSTEM TERAZ</div><p id="terazTxt">Czeka na dane. Wybierz usługę i kliknij „Złóż ofertę”.</p></div>
+      <div>
+        <div class="tel"><div class="ekran" id="ekran">
+          <div class="wysp"></div>
+          <div class="czat-g"><div class="av">RP</div><b>Remonty Pro</b><span>WhatsApp · telefon klienta</span></div>
+          <div class="czat" id="czat"><div class="pusty">Tu zobaczysz, co dostaje Twój klient. Spróbuj potem kliknąć w jego telefonie.</div></div>
+        </div></div>
+        <div class="podtel">Podgląd telefonu klienta</div>
+      </div>
+      <section class="karta">
+        <h3>Co się dzieje z ofertą</h3>
+        <div class="pod">Widzisz, czy klient ją otworzył i co kliknął.</div>
+        <div class="os" id="os"></div>
+      </section>
+    </aside>
+  </div>
+
+  <section class="cta">
+    <p><b>Chcesz to u siebie?</b> Wpisujemy Twój cennik, pozycje i wygląd oferty. Oferty idą mailem, SMS-em albo WhatsAppem, a Ty dostajesz powiadomienie, gdy klient je otworzy.</p>
+    <a class="btn gra" href="https://www.aiforbusiness24.com/#quiz">Bezpłatna konsultacja →</a>
+  </section>
+  <p class="stopka">Demo z wymyślonym cennikiem · <a href="https://www.aiforbusiness24.com/">AI for Business 24</a></p>
+</div>
+
+<script>
+// Cennik przykładowy: [od, do] zł za m² (dla standardu średniego) albo ryczałt (stale: true).
+const USLUGI = {
+  lazienka: { nazwa: 'Remont łazienki', ik: '🛁', poz: [
+    { t: 'Demontaż i przygotowanie', o: 'skucie płytek, wyrównanie ścian', c: [400, 530] },
+    { t: 'Hydraulika i elektryka', o: 'nowe podejścia, gniazda, oświetlenie', c: [750, 1000] },
+    { t: 'Płytki z robocizną', o: 'ściany i podłoga, fugi, silikony', c: [1300, 1730] },
+    { t: 'Biały montaż', o: 'WC, umywalka, bateria, kabina', c: [550, 730] },
+  ], dod: [
+    { id: 'odplyw', t: 'Odpływ liniowy', c: [1200, 1600] },
+    { id: 'stelaz', t: 'WC podwieszane (stelaż)', c: [900, 1300] },
+    { id: 'gruz', t: 'Wywóz gruzu', c: [500, 700] },
+  ] },
+  malowanie: { nazwa: 'Malowanie mieszkania', ik: '🎨', m2: [20, 120, 55], poz: [
+    { t: 'Zabezpieczenie i przygotowanie', o: 'folie, taśmy, szlifowanie', c: [15, 20] },
+    { t: 'Gładzie i naprawa ścian', o: 'uzupełnienie ubytków, gruntowanie', c: [45, 60] },
+    { t: 'Malowanie 2×', o: 'ściany i sufity, farba lateksowa', c: [30, 40] },
+  ], dod: [
+    { id: 'pekniecia', t: 'Naprawa pęknięć', c: [300, 500] },
+    { id: 'akcent', t: 'Ściana w innym kolorze', c: [200, 350] },
+    { id: 'meble', t: 'Przesunięcie mebli', c: [150, 250] },
+  ] },
+  podloga: { nazwa: 'Podłogi', ik: '🪵', m2: [10, 120, 40], poz: [
+    { t: 'Demontaż starej podłogi', o: 'wykładzina / panele / listwy', c: [20, 30] },
+    { t: 'Wylewka samopoziomująca', o: 'wyrównanie podłoża', c: [45, 65] },
+    { t: 'Montaż podłogi z materiałem', o: 'panele klasy AC5 lub deska', c: [140, 190] },
+    { t: 'Listwy przypodłogowe', o: 'montaż i docięcie', c: [15, 25] },
+  ], dod: [
+    { id: 'gruz', t: 'Wywóz odpadów', c: [300, 500] },
+    { id: 'progi', t: 'Progi i przejścia', c: [150, 300] },
+  ] },
+};
+const MNOZNIK = { eko: 0.8, sredni: 1, premium: 1.35 };
+const $ = (id) => document.getElementById(id);
+const zl = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' zł';
+const r100 = (n) => Math.round(n / 100) * 100;
+const godz = () => new Date().toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+let standard = 'sredni', start = 0, timery = [], stoperT = null, oferta = null, nr = 31;
+
+function later(ms, fn) { timery.push(setTimeout(fn, ms)) }
+function ustawTeraz(txt, akt = true) { $('terazTxt').innerHTML = txt; $('teraz').classList.toggle('aktywny', akt) }
+function zdarzenie(txt, typ = '') { const el = document.createElement('div'); el.className = 'zd ' + typ; el.innerHTML = `<div class="d">${godz()}</div><div class="t">${txt}</div>`; $('os').prepend(el) }
+
+function pokazOpcje() {
+  const u = USLUGI[$('usluga').value];
+  const [min, max, dom] = u.m2 || [3, 20, 6];
+  const s = $('m2'); s.min = min; s.max = max; if (+s.value < min || +s.value > max || $('usluga').dataset.ost !== $('usluga').value) s.value = dom;
+  $('usluga').dataset.ost = $('usluga').value;
+  $('m2Txt').textContent = s.value + ' m²';
+  $('opcje').innerHTML = u.dod.map((d, i) => `<label><input type="checkbox" value="${d.id}"> ${d.t}</label>`).join('');
+}
+
+function policz() {
+  const u = USLUGI[$('usluga').value], m2 = +$('m2').value, k = MNOZNIK[standard];
+  const wyb = [...$('opcje').querySelectorAll('input:checked')].map((x) => x.value);
+  const poz = u.poz.map((p) => ({ t: p.t, o: `${p.o} · ${m2} m²`, od: r100(p.c[0] * m2 * k), do: r100(p.c[1] * m2 * k) }));
+  u.dod.filter((d) => wyb.includes(d.id)).forEach((d) => poz.push({ t: d.t, o: 'dodatek', od: r100(d.c[0] * k), do: r100(d.c[1] * k) }));
+  return { u, m2, poz, od: poz.reduce((a, p) => a + p.od, 0), do: poz.reduce((a, p) => a + p.do, 0), klient: ($('klient').value.trim() || 'Klient').slice(0, 40) };
+}
+
+function reset() {
+  timery.forEach(clearTimeout); timery = []; clearInterval(stoperT); oferta = null;
+  $('pusto').hidden = false; $('dok').hidden = true; $('oferta').classList.remove('skladam');
+  $('oferta').querySelector('.znacznik')?.remove();
+  $('wyslij').disabled = true; $('generuj').disabled = false; $('stoper').textContent = '';
+  $('kpiCzas').textContent = '—'; $('kpiStatus').textContent = 'nie wysłana'; $('kpiStatus').style.color = '';
+  $('czat').innerHTML = '<div class="pusty">Tu zobaczysz, co dostaje Twój klient. Spróbuj potem kliknąć w jego telefonie.</div>';
+  $('ekran').querySelector('.powiad')?.remove();
+  $('os').innerHTML = '';
+  ustawTeraz('Czeka na dane. Wybierz usługę i kliknij „Złóż ofertę”.', false);
+  zdarzenie('Klient pyta o wycenę: „Dzień dobry, ile by to kosztowało?”', 'pom');
+}
+
+function generuj() {
+  timery.forEach(clearTimeout); timery = [];
+  const o = policz(); oferta = o; start = performance.now();
+  $('generuj').disabled = true; $('wyslij').disabled = true;
+  $('pusto').hidden = true; $('dok').hidden = false; $('suma').hidden = true; $('uwagi').hidden = true;
+  $('oferta').classList.add('skladam'); $('oferta').querySelector('.znacznik')?.remove();
+  $('ofTytul').textContent = `Oferta · ${o.u.nazwa} ${o.m2} m²`;
+  $('ofDla').textContent = `dla: ${o.klient} · standard ${({ eko: 'ekonomiczny', sredni: 'średni', premium: 'premium' })[standard]}`;
+  $('ofNr').textContent = `OF/11/0${nr++}`; $('ofData').textContent = new Date().toLocaleDateString('pl-PL');
+  $('pozycje').innerHTML = o.poz.map(() => '<div class="szkic"></div>').join('');
+  clearInterval(stoperT); stoperT = setInterval(() => { $('stoper').textContent = `składam… ${((performance.now() - start) / 1000).toFixed(1)} s` }, 100);
+  ustawTeraz(`Pobieram cennik firmy dla usługi <b>${o.u.nazwa.toLowerCase()}</b> i liczę pozycje dla ${o.m2} m²…`);
+  zdarzenie(`⚙️ Składanie oferty: ${o.u.nazwa}, ${o.m2} m², ${o.poz.length} pozycji z cennika.`, 'fiol');
+  o.poz.forEach((p, i) => later(450 + i * 420, () => {
+    const el = $('pozycje').children[i];
+    el.outerHTML = `<div class="poz"><div class="v">✓</div><div class="t">${p.t}<small>${p.o}</small></div><div class="k">${zl(p.od)} – ${zl(p.do)}</div></div>`;
+    ustawTeraz(`Dodaję pozycję: <b>${p.t}</b>`);
+  }));
+  later(450 + o.poz.length * 420 + 250, () => {
+    clearInterval(stoperT);
+    const sek = ((performance.now() - start) / 1000).toFixed(1);
+    $('suma').hidden = false; $('uwagi').hidden = false; $('sumaTxt').textContent = `${zl(o.od)} – ${zl(o.do)}`;
+    $('oferta').classList.remove('skladam');
+    $('oferta').insertAdjacentHTML('afterbegin', `<div class="znacznik">gotowa w ${sek} s</div>`);
+    $('stoper').textContent = `gotowa w ${sek} s`; $('kpiCzas').textContent = `${sek} s`;
+    $('wyslij').disabled = false; $('generuj').disabled = false;
+    ustawTeraz(`Oferta gotowa: <b>${zl(o.od)} – ${zl(o.do)}</b>. Kliknij „Wyślij klientowi”.`, false);
+    zdarzenie(`📄 Oferta gotowa w ${sek} s · wycena ${zl(o.od)} – ${zl(o.do)}`, 'ok');
+  });
+}
+
+function wyslij() {
+  if (!oferta) return;
+  const o = oferta;
+  $('wyslij').disabled = true;
+  $('kpiStatus').textContent = 'wysłana'; $('kpiStatus').style.color = 'var(--ostrz)';
+  $('czat').innerHTML = '';
+  if (innerWidth < 960) $('ekran').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  dym(`Dzień dobry, ${o.klient.split(' ')[0]}! 👋 Dziękujemy za zapytanie. Poniżej wstępna wycena, dokładną cenę potwierdzimy po bezpłatnych oględzinach.`);
+  later(500, () => {
+    dym(`<div class="mini"><b>📄 ${o.u.nazwa} · ${o.m2} m²</b><div class="w">${zl(o.od)} – ${zl(o.do)}</div><div class="bb"><button class="tak" data-k="tak">✓ Akceptuję</button><button class="ogl" data-k="ogl">📅 Umów oględziny</button></div></div>`);
+  });
+  ustawTeraz(`Wysłano do <b>${o.klient}</b> na WhatsApp i e-mail. Czekam, aż otworzy…`);
+  zdarzenie(`📤 Wysłana do <b>${o.klient}</b> · WhatsApp + e-mail`, '');
+  later(3200, () => {
+    $('kpiStatus').textContent = 'otwarta 👀'; $('kpiStatus').style.color = 'var(--nieb)';
+    powiad(`${o.klient} otworzył ofertę 👀`, 'teraz · czyta wycenę');
+    ustawTeraz(`<b>${o.klient}</b> właśnie otworzył ofertę. Dobry moment na telefon.`);
+    zdarzenie(`👀 <b>${o.klient}</b> otworzył ofertę`, '');
+  });
+  later(6500, () => {
+    zdarzenie(`⏱️ Czyta ofertę od 3 minut, przewinął do ceny`, '');
+    ustawTeraz(`Klient czyta ofertę. Kliknij w jego telefonie „Akceptuję” albo „Umów oględziny”, żeby zobaczyć, co dostajesz Ty.`, false);
+  });
+}
+
+function dym(html, ja = false, kto = 'Remonty Pro') {
+  const c = $('czat'); const d = document.createElement('div');
+  d.className = 'dym' + (ja ? ' ja' : ''); d.innerHTML = `${html}<small>${kto} · ${new Date().toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' })}</small>`;
+  c.appendChild(d); c.scrollTop = c.scrollHeight;
+}
+function powiad(b, s) {
+  const e = $('ekran'); e.querySelector('.powiad')?.remove();
+  e.insertAdjacentHTML('beforeend', `<div class="powiad"><div class="lg">ai</div><div><b>${b}</b>${s}</div></div>`);
+  later(3400, () => e.querySelector('.powiad')?.remove());
+}
+
+$('czat').addEventListener('click', (e) => {
+  const k = e.target?.dataset?.k; if (!k || !oferta) return;
+  e.target.parentElement.querySelectorAll('button').forEach((b) => (b.disabled = true));
+  const o = oferta;
+  if (k === 'tak') {
+    dym('Akceptuję wycenę 👍', true, o.klient);
+    later(700, () => dym('Dziękujemy! Zarezerwowaliśmy wstępny termin. Zadzwonimy dziś, żeby ustalić szczegóły 🙂'));
+    $('kpiStatus').textContent = 'zaakceptowana ✓'; $('kpiStatus').style.color = 'var(--ok)';
+    zdarzenie(`✅ <b>${o.klient}</b> zaakceptował ofertę (${zl(o.od)} – ${zl(o.do)})`, 'ok');
+    ustawTeraz(`<b>Do Ciebie:</b> ${o.klient} zaakceptował ofertę. Zadzwoń i ustal termin, numer jest w karcie klienta.`);
+  } else {
+    dym('Chciałbym umówić oględziny', true, o.klient);
+    later(700, () => dym('Wolne terminy: <b>czw 10:00</b>, <b>pt 15:30</b>, <b>pon 9:00</b>. Który pasuje?'));
+    later(1900, () => dym('Czwartek 10:00 👌', true, o.klient));
+    later(2600, () => dym('Zapisane: oględziny w czwartek o 10:00. Do zobaczenia! 🙂'));
+    $('kpiStatus').textContent = 'oględziny 📅'; $('kpiStatus').style.color = 'var(--ok)';
+    later(2600, () => zdarzenie(`📅 <b>${o.klient}</b> umówił oględziny: czwartek 10:00 (wpisane do kalendarza)`, 'ok'));
+    ustawTeraz(`<b>${o.klient}</b> umawia oględziny. Proponuję wolne terminy z Twojego kalendarza…`);
+  }
+});
+
+$('standard').addEventListener('click', (e) => { const s = e.target?.dataset?.s; if (!s) return; standard = s; [...$('standard').children].forEach((b) => b.classList.toggle('on', b.dataset.s === s)) });
+$('usluga').onchange = pokazOpcje;
+$('m2').oninput = () => ($('m2Txt').textContent = $('m2').value + ' m²');
+$('generuj').onclick = generuj;
+$('wyslij').onclick = wyslij;
+$('reset').onclick = reset;
+pokazOpcje(); reset();
+// #graj w adresie: wszystko rusza samo (nagrywanie ekranu)
+if (location.hash === '#graj') { setTimeout(generuj, 800); setTimeout(wyslij, 4600); setTimeout(() => $('czat').querySelector('[data-k="ogl"]')?.click(), 12500) }
+</script>
+</body>
+</html>
