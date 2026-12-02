@@ -167,7 +167,7 @@
 <header class="hero">
   <div class="shell hero-v">
     <div>
-      <div class="miejsca"><span class="kropki" id="kropki"></span><span><span class="puls">●</span> <span id="ile-miejsc">6 z 6</span> miejsc wolnych w tej cenie</span></div>
+      <div class="miejsca"><span class="kropki" id="kropki"></span><span><span class="puls">●</span> <span id="ile-miejsc">Oferta do 15 grudnia · tylko 6 miejsc w tej cenie</span></span></div>
       <h1>Sprzedawaj vouchery na prezent prosto ze swojej strony</h1>
       <p class="lede">W grudniu Twoi klienci szukają prezentów. Zrobimy Ci stronę z voucherami <strong>w stylu Twojej marki</strong>: klient wybiera kwotę, płaci BLIK-iem albo kartą, a elegancki voucher w PDF <strong>od razu ląduje na jego mailu</strong>. Ty tylko rozliczasz kody w prostym panelu.</p>
       <div class="akcje">
@@ -239,11 +239,11 @@
             <li>🌐 Domena .pl na rok w cenie</li>
             <li>💸 Zero ukrytych opłat</li>
             <li>💳 BLIK, karta, Apple Pay, Google Pay</li>
-            <li>🎄 Zdążysz przed świętami</li>
+            <li>🎄 Oferta do 15 grudnia, żeby zdążyć przed świętami</li>
           </ul>
           <a href="https://buy.stripe.com/8x214naei34lfSIb2tfrW02" class="btn">Zapłać 1467 zł i zarezerwuj</a>
           <a href="#zgloszenie" style="display:block;text-align:center;margin-top:10px;font-size:.85rem;color:rgba(255,255,255,.7)">Masz pytania? Zostaw kontakt</a>
-          <div class="zostalo">Tylko 6 miejsc w tej cenie. Kto pierwszy, ten lepszy.</div>
+          <div class="zostalo">Tylko 6 miejsc w tej cenie, oferta ważna do 15 grudnia. Kto pierwszy, ten lepszy.</div>
         </aside>
       </div>
     </section>
@@ -328,11 +328,17 @@
 </footer>
 
 <script>
-  // Ile miejsc zostało — zmieniaj tę liczbę po każdej sprzedaży.
-  const WOLNE = 6, WSZYSTKIE = 6;
-  document.getElementById('ile-miejsc').textContent = WOLNE + ' z ' + WSZYSTKIE;
-  document.getElementById('kropki').innerHTML = Array.from({ length: WSZYSTKIE }, (_, i) => `<i class="${i < WSZYSTKIE - WOLNE ? 'zajete' : ''}"></i>`).join('');
-  document.querySelectorAll('.zostalo').forEach(el => el.textContent = WOLNE > 0 ? `Zostało ${WOLNE} z ${WSZYSTKIE} miejsc w tej cenie. Kto pierwszy, ten lepszy.` : 'Wszystkie miejsca w tej cenie są zajęte. Zapisz się na listę rezerwową.');
+  // Licznik miejsc: wpisz liczbę opłaconych zamówień (Stripe sam blokuje płatności po 6.).
+  // Przy 0 pokazujemy tylko limit i termin, bez licznika.
+  const SPRZEDANE = 0, WSZYSTKIE = 6, TERMIN = '15 grudnia';
+  const WOLNE = WSZYSTKIE - SPRZEDANE;
+  if (SPRZEDANE > 0) {
+    document.getElementById('ile-miejsc').textContent = WOLNE > 0 ? `Zostało ${WOLNE} z ${WSZYSTKIE} miejsc · oferta do ${TERMIN}` : 'Wszystkie miejsca zajęte';
+    document.getElementById('kropki').innerHTML = Array.from({ length: WSZYSTKIE }, (_, i) => `<i class="${i < SPRZEDANE ? 'zajete' : ''}"></i>`).join('');
+    document.querySelectorAll('.zostalo').forEach(el => el.textContent = WOLNE > 0 ? `Zostało ${WOLNE} z ${WSZYSTKIE} miejsc w tej cenie, oferta do ${TERMIN}. Kto pierwszy, ten lepszy.` : 'Wszystkie miejsca w tej cenie są zajęte. Zostaw kontakt, a damy znać o kolejnym terminie.');
+  } else {
+    document.getElementById('kropki').style.display = 'none';
+  }
 
   const io = 'IntersectionObserver' in window && new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
