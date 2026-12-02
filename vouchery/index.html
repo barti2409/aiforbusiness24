@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Strona z voucherami na prezent dla Twojej firmy — gotowa w 48 h | aiforbusiness24</title>
+  <meta name="description" content="Strona do sprzedaży voucherów podarunkowych w stylu Twojej marki: płatności BLIK i kartą, voucher PDF od razu na maila, panel do rozliczania kodów, hosting na rok i 2 materiały na social media. 1467 zł, gotowe w 48 h.">
+  <link rel="canonical" href="https://aiforbusiness24.com/vouchery/">
+  <meta property="og:title" content="Strona z voucherami na prezent — gotowa w 48 h">
+  <meta property="og:description" content="Sprzedawaj vouchery na swoje usługi online. Płatności, PDF na maila, panel do kodów, hosting na rok. 1467 zł, tylko 6 miejsc.">
+  <meta property="og:url" content="https://aiforbusiness24.com/vouchery/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://aiforbusiness24.com/vouchery/img/voucher.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/agenci/agenci.css?v=10">
+  <style>
+    .hero-v { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; text-align: left; }
+    .hero-v .lede { margin: 0; }
+    .hero { padding-top: 120px; }
+    .hero-v .akcje { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .btn-line { background: transparent; color: var(--blue); border: 1px solid var(--border-blue); }
+    .btn-line:hover { border-color: var(--blue); }
+    .miejsca {
+      display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; padding: 7px 14px 7px 10px; border-radius: 99px;
+      background: #FFF1F6; color: #B4235F; font-size: .82rem; font-weight: 600; border: 1px solid #F9C9DC;
+    }
+    .miejsca .kropki { display: inline-flex; gap: 4px; }
+    .miejsca .kropki i { width: 9px; height: 9px; border-radius: 50%; background: #E64795; display: block; }
+    .miejsca .kropki i.zajete { background: #F3B6CE; }
+    .puls { animation: puls 1.8s ease-in-out infinite; }
+    @keyframes puls { 50% { opacity: .35; } }
+
+    /* telefony */
+    .telefony { position: relative; height: 560px; }
+    .tel {
+      position: absolute; width: 250px; border-radius: 38px; padding: 9px; background: #0A0A0A;
+      box-shadow: 0 40px 80px -30px rgba(0,0,0,.45), 0 0 0 1px rgba(0,0,0,.06); transition: transform .6s cubic-bezier(.16,1,.3,1);
+    }
+    .tel img { display: block; width: 100%; border-radius: 30px; }
+    .tel.t1 { left: 4%; top: 30px; transform: rotate(-6deg); z-index: 1; }
+    .tel.t2 { right: 4%; top: 0; transform: rotate(5deg); z-index: 2; }
+    .telefony:hover .t1 { transform: rotate(-8deg) translateX(-12px); }
+    .telefony:hover .t2 { transform: rotate(7deg) translateX(12px); }
+    .plakietka {
+      position: absolute; z-index: 3; left: 50%; bottom: 6px; transform: translateX(-50%); white-space: nowrap;
+      background: #fff; border-radius: 99px; padding: 10px 18px; font-size: .85rem; font-weight: 600;
+      box-shadow: 0 16px 40px rgba(0,0,0,.14); border: 1px solid var(--border);
+    }
+    .plakietka b { color: var(--ok); }
+
+    .sekcja { padding: 70px 0 10px; }
+    .sekcja h2 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); margin-bottom: 10px; }
+    .sekcja .pod { max-width: 620px; margin-bottom: 30px; }
+
+    /* jak działa */
+    .kroki { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: k; }
+    .krok { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+    .krok::before {
+      counter-increment: k; content: counter(k); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+      background: var(--blue); color: #fff; font: 700 .95rem 'Space Grotesk', sans-serif; margin-bottom: 14px;
+    }
+    .krok h3 { font-size: 1.02rem; margin-bottom: 4px; }
+    .krok p { font-size: .9rem; }
+
+    /* przykład */
+    .przyklad { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; background: #0A0A0A; color: #fff; border-radius: 26px; padding: 34px; overflow: hidden; }
+    .przyklad h2, .przyklad h3 { color: #fff; }
+    .przyklad p { color: rgba(255,255,255,.72); }
+    .przyklad img { width: 100%; border-radius: 14px; box-shadow: 0 30px 70px rgba(230,71,149,.25); }
+    .przyklad a { color: #F58BBE; }
+    .przyklad .lista-mini { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+    .przyklad .lista-mini li { color: rgba(255,255,255,.85); font-size: .95rem; }
+
+    /* co dostajesz + cena */
+    .oferta { display: grid; grid-template-columns: 1.25fr .75fr; gap: 22px; align-items: start; }
+    .co { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .co div { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 18px 16px; }
+    .co h3 { font-size: .98rem; margin-bottom: 4px; display: flex; gap: 8px; align-items: center; }
+    .co h3::before { content: "✓"; color: var(--ok); font-weight: 700; }
+    .co p { font-size: .86rem; }
+    .cena-v {
+      position: sticky; top: 90px; background: #0A0A0A; color: #fff; border-radius: 22px; padding: 28px 26px;
+      box-shadow: 0 30px 70px -30px rgba(0,0,0,.5);
+    }
+    .cena-v .et { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+    .cena-v .kw { font: 700 3.2rem/1 'Space Grotesk', sans-serif; margin: 12px 0 4px; }
+    .cena-v .kw small { font-size: 1.1rem; font-weight: 600; }
+    .cena-v p { color: rgba(255,255,255,.7); font-size: .88rem; }
+    .cena-v ul { list-style: none; padding: 0; margin: 18px 0 22px; display: grid; gap: 8px; font-size: .9rem; }
+    .cena-v li { color: rgba(255,255,255,.88); }
+    .cena-v .btn { width: 100%; text-align: center; background: #fff; color: #0A0A0A; }
+    .cena-v .zostalo { margin-top: 14px; text-align: center; font-size: .85rem; color: #F58BBE; font-weight: 600; }
+
+    .dla { display: flex; flex-wrap: wrap; gap: 10px; }
+    .dla span { padding: 10px 16px; border-radius: 99px; background: var(--bg2); border: 1px solid var(--border); font-size: .92rem; font-weight: 500; }
+
+    .potrzebne { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .potrzebne div { border: 1px dashed var(--border-blue); border-radius: var(--radius); padding: 18px; }
+    .potrzebne h3 { font-size: .98rem; margin-bottom: 4px; }
+    .potrzebne p { font-size: .86rem; }
+
+    .faq details { border-bottom: 1px solid var(--border); padding: 16px 2px; }
+    .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; font-weight: 600; font-size: 1rem; }
+    .faq summary::after { content: "+"; font-size: 1.4rem; line-height: 1; transition: transform .3s; }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq p { margin-top: 8px; font-size: .93rem; }
+
+    .zgloszenie { display: grid; grid-template-columns: .9fr 1.1fr; gap: 36px; align-items: start; background: var(--bg2); border: 1px solid var(--border); border-radius: 26px; padding: 34px; }
+    .form-v { display: grid; gap: 12px; }
+    .form-v .dwa { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-v label { display: grid; gap: 6px; font-size: .85rem; font-weight: 600; }
+    .form-v input, .form-v textarea, .form-v select {
+      font: 400 .95rem 'Inter', sans-serif; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--border-blue); background: #fff; color: #0A0A0A; width: 100%;
+    }
+    .form-v input:focus, .form-v textarea:focus, .form-v select:focus { outline: 2px solid #0A0A0A; outline-offset: 1px; }
+    .form-v textarea { min-height: 90px; resize: vertical; }
+    .form-v .zgoda { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: .82rem; color: var(--muted); }
+    .form-v .zgoda input { width: 18px; height: 18px; margin-top: 2px; flex: none; }
+    .form-v button { justify-self: start; }
+    .form-ok { display: none; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 26px; }
+    .form-ok.on { display: block; }
+    .form-blad { color: #B91C1C; font-size: .88rem; display: none; }
+
+    @media (max-width: 900px) {
+      .hero-v, .przyklad, .oferta, .zgloszenie { grid-template-columns: 1fr; }
+      .hero { padding-top: 100px; }
+      .telefony { height: 470px; max-width: 420px; margin: 0 auto; width: 100%; }
+      .tel { width: 200px; }
+      .kroki { grid-template-columns: 1fr 1fr; }
+      .potrzebne { grid-template-columns: 1fr; }
+      .cena-v { position: static; }
+    }
+    @media (max-width: 560px) {
+      .co, .kroki, .form-v .dwa { grid-template-columns: 1fr; }
+      .tel { width: 170px; }
+      .telefony { height: 400px; }
+      .przyklad, .zgloszenie { padding: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .puls { animation: none; } .tel { transition: none; } }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Strona z voucherami podarunkowymi dla firm",
+    "provider": { "@type": "Organization", "name": "AI for Business 24", "url": "https://aiforbusiness24.com" },
+    "areaServed": "PL",
+    "offers": { "@type": "Offer", "price": "1467", "priceCurrency": "PLN" }
+  }
+  </script>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="/" class="nav-logo">ai<span>for</span>business24</a>
+  <ul class="nav-links">
+    <li><a href="/agenci/">Agenci AI</a></li>
+    <li><a href="/#services">Usługi</a></li>
+    <li><a href="/cennik/">Cennik</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li><a href="#zgloszenie" class="nav-cta">Zarezerwuj miejsce</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="shell hero-v">
+    <div>
+      <div class="miejsca"><span class="kropki" id="kropki"></span><span><span class="puls">●</span> <span id="ile-miejsc">6 z 6</span> miejsc wolnych w tej cenie</span></div>
+      <h1>Sprzedawaj vouchery na prezent prosto ze swojej strony</h1>
+      <p class="lede">W grudniu Twoi klienci szukają prezentów. Zrobimy Ci stronę z voucherami <strong>w stylu Twojej marki</strong>: klient wybiera kwotę, płaci BLIK-iem albo kartą, a elegancki voucher w PDF <strong>od razu ląduje na jego mailu</strong>. Ty tylko rozliczasz kody w prostym panelu.</p>
+      <div class="akcje">
+        <a href="#zgloszenie" class="btn btn-primary">Zarezerwuj miejsce →</a>
+        <a href="https://hairmatebyczimi.pl" target="_blank" rel="noopener" class="btn btn-line">Zobacz działający przykład</a>
+      </div>
+      <p style="margin-top:16px;font-size:.88rem">Gotowe w <strong>48 h</strong> od otrzymania materiałów, zwykle w 24 h.</p>
+    </div>
+    <div class="telefony" aria-hidden="true">
+      <div class="tel t1"><img src="img/hero.jpg" alt=""></div>
+      <div class="tel t2"><img src="img/podglad.jpg" alt=""></div>
+      <div class="plakietka">💌 Voucher na mailu w <b>kilka sekund</b></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="shell">
+
+    <section class="sekcja reveal">
+      <h2>Jak to działa dla Twojego klienta</h2>
+      <p class="pod">Cały zakup zajmuje minutę, z telefonu, o każdej porze. Także w Wigilię wieczorem.</p>
+      <div class="kroki">
+        <div class="krok"><h3>Wybiera kwotę</h3><p>Gotowe kwoty albo własna. Wpisuje imię obdarowanej osoby i życzenia.</p></div>
+        <div class="krok"><h3>Widzi voucher na żywo</h3><p>Podgląd zmienia się z każdą literą. Do wyboru wzór świąteczny lub klasyczny.</p></div>
+        <div class="krok"><h3>Płaci w sekundę</h3><p>BLIK, karta, Apple Pay, Google Pay. Pieniądze trafiają prosto na Twoje konto.</p></div>
+        <div class="krok"><h3>Dostaje PDF na maila</h3><p>Elegancki voucher z unikalnym kodem, gotowy do wydruku albo wysłania dalej.</p></div>
+      </div>
+    </section>
+
+    <section class="sekcja reveal">
+      <div class="przyklad">
+        <div>
+          <div class="label" style="color:#F58BBE">Przykład wdrożenia</div>
+          <h2>Hairmate by Czimi, salon fryzjerski na Żoliborzu</h2>
+          <p>Strona z voucherami świątecznymi w stylu salonu: czerń, róż i złoto, film z salonu w tle, odliczanie do Wigilii i świąteczny wzór vouchera.</p>
+          <ul class="lista-mini">
+            <li>✓ Płatności BLIK, kartą, Apple Pay i Google Pay</li>
+            <li>✓ Voucher PDF z kodem od razu na maila</li>
+            <li>✓ Recepcja sprawdza i odejmuje kody w panelu</li>
+            <li>✓ Rolka promocyjna na Instagram</li>
+          </ul>
+          <p style="margin-top:18px"><a href="https://hairmatebyczimi.pl" target="_blank" rel="noopener">Zobacz stronę na żywo: hairmatebyczimi.pl →</a></p>
+        </div>
+        <img src="img/voucher.jpg" alt="Świąteczny voucher PDF z kodem dla salonu Hairmate by Czimi" loading="lazy">
+      </div>
+    </section>
+
+    <section class="sekcja reveal">
+      <h2>Co dostajesz</h2>
+      <p class="pod">Wszystko, czego potrzebujesz, żeby jeszcze w tym tygodniu zacząć sprzedawać vouchery.</p>
+      <div class="oferta">
+        <div class="co">
+          <div><h3>Strona w stylu Twojej marki</h3><p>Twoje logo, kolory, zdjęcia i teksty. Profesjonalnie, z animacjami, świetnie na telefonie.</p></div>
+          <div><h3>Podłączone płatności</h3><p>BLIK, karta, Apple Pay, Google Pay przez Stripe. Pieniądze idą prosto do Ciebie.</p></div>
+          <div><h3>Voucher PDF w Twoim stylu</h3><p>Z unikalnym kodem, kwotą, imieniem i życzeniami. Wzór świąteczny i klasyczny.</p></div>
+          <div><h3>Automatyczne maile</h3><p>Klient dostaje voucher od razu, a Ty powiadomienie o każdej sprzedaży.</p></div>
+          <div><h3>Panel do voucherów</h3><p>Sprawdzasz kod, odejmujesz kwotę (także częściowo) i widzisz listę sprzedanych voucherów.</p></div>
+          <div><h3>Hosting na 12 miesięcy</h3><p>Strona i panel działają przez cały rok, czyli przez cały okres ważności voucherów.</p></div>
+          <div><h3>2 materiały na social media</h3><p>Rolka i grafika w stylu Twojej marki, gotowe do publikacji.</p></div>
+          <div><h3>Regulamin i polityka prywatności</h3><p>Gotowe wzory dopasowane do sprzedaży voucherów, z Twoimi danymi.</p></div>
+        </div>
+        <aside class="cena-v">
+          <div class="et">Oferta grudniowa</div>
+          <div class="kw">1467 <small>zł</small></div>
+          <p>Jednorazowo, kwota końcowa. Bez abonamentu przez pierwsze 12 miesięcy i bez prowizji od sprzedanych voucherów.</p>
+          <ul>
+            <li>⚡ Gotowe w 48 h, zwykle w 24 h</li>
+            <li>🌐 Na Twojej domenie lub subdomenie</li>
+            <li>🎄 Zdążysz przed świętami</li>
+          </ul>
+          <a href="#zgloszenie" class="btn">Zarezerwuj miejsce</a>
+          <div class="zostalo">Tylko 6 miejsc w tej cenie. Kto pierwszy, ten lepszy.</div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="sekcja reveal">
+      <h2>Dla kogo</h2>
+      <p class="pod">Dla każdej firmy, która sprzedaje usługi, i każdego, kto może dostać je w prezencie.</p>
+      <div class="dla">
+        <span>Salony fryzjerskie</span><span>Salony beauty i kosmetyczki</span><span>SPA i masaż</span><span>Barberzy</span><span>Studia tatuażu</span>
+        <span>Restauracje i kawiarnie</span><span>Trenerzy i kluby fitness</span><span>Fotografowie</span><span>Szkoły językowe i kursy</span><span>Escape roomy i atrakcje</span>
+      </div>
+    </section>
+
+    <section class="sekcja reveal">
+      <h2>Czego potrzebujemy od Ciebie</h2>
+      <p class="pod">Te 48 godzin liczymy od chwili, gdy mamy komplet. Po zgłoszeniu wyślemy krótką listę.</p>
+      <div class="potrzebne">
+        <div><h3>Logo i zdjęcia</h3><p>Logo, kilka zdjęć lub krótki film z Twojego miejsca. Kolory weźmiemy z Twojej marki.</p></div>
+        <div><h3>Dane firmy</h3><p>Nazwa, NIP, adres, kwoty voucherów i okres ważności (zwykle 12 miesięcy).</p></div>
+        <div><h3>Konto Stripe</h3><p>Do przyjmowania płatności. Jeśli go nie masz, przeprowadzimy Cię przez założenie krok po kroku.</p></div>
+      </div>
+    </section>
+
+    <section class="sekcja reveal faq">
+      <h2>Pytania</h2>
+      <details><summary>Czy pieniądze z voucherów trafiają do mnie?</summary><p>Tak, bezpośrednio na Twoje konto Stripe, a stamtąd na Twój rachunek bankowy. Nie pobieramy prowizji od sprzedaży. Stripe pobiera standardową opłatę za każdą transakcję.</p></details>
+      <details><summary>Ile to naprawdę trwa?</summary><p>Do 48 godzin od otrzymania materiałów i dostępów, zwykle w 24 h. Najdłużej trwa zwykle weryfikacja nowego konta Stripe, dlatego pomagamy w niej od pierwszego dnia.</p></details>
+      <details><summary>Czy mogę mieć stronę na własnej domenie?</summary><p>Tak. Podłączymy Twoją domenę albo subdomenę, np. vouchery.twojafirma.pl. Jeśli nie masz domeny, doradzimy, jaką kupić.</p></details>
+      <details><summary>Jak rozliczam vouchery w salonie lub lokalu?</summary><p>W panelu wpisujesz kod z vouchera i widzisz jego wartość i ważność. Odejmujesz kwotę usługi, a reszta zostaje na kolejną wizytę. Panel działa na telefonie i komputerze.</p></details>
+      <details><summary>Co po 12 miesiącach?</summary><p>Przed końcem okresu zaproponujemy przedłużenie hostingu i opieki. Dostaniesz też eksport wszystkich sprzedanych voucherów.</p></details>
+      <details><summary>Jak wygląda faktura?</summary><p>Fakturę wystawia AI for Business 24 LLC (USA). 1467 zł to kwota końcowa do zapłaty, bez doliczanego VAT. Firmy będące czynnymi podatnikami VAT rozliczają ją jako import usług, a szczegóły warto potwierdzić z księgową.</p></details>
+      <details><summary>Czy to tylko na święta?</summary><p>Święta to najlepszy start, ale strona sprzedaje przez cały rok: na Walentynki, Dzień Kobiet, Dzień Matki, urodziny i rocznice. Wzory voucherów można zmieniać na kolejne okazje.</p></details>
+    </section>
+
+    <section class="sekcja reveal" id="zgloszenie" style="scroll-margin-top:80px">
+      <div class="zgloszenie">
+        <div>
+          <div class="label">Zgłoszenie</div>
+          <h2>Zarezerwuj jedno z 6 miejsc</h2>
+          <p>Zostaw kontakt i kilka słów o firmie. Odezwiemy się jeszcze dziś z listą potrzebnych materiałów i fakturą. Płacisz dopiero po rozmowie, gdy wszystko jest jasne.</p>
+          <p style="margin-top:14px;font-size:.9rem">Wolisz porozmawiać? Napisz na <a href="mailto:bartek@aiforbusiness24.com">bartek@aiforbusiness24.com</a>.</p>
+        </div>
+        <div>
+          <form class="form-v" id="formV" action="https://formspree.io/f/mzdkzjnn" method="POST">
+            <input type="hidden" name="_subject" value="Zgłoszenie — strona z voucherami (oferta grudniowa)">
+            <input type="hidden" name="oferta" value="Vouchery 1467 zł">
+            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+            <div class="dwa">
+              <label>Imię i nazwisko<input type="text" name="name" required autocomplete="name" placeholder="Anna Kowalska"></label>
+              <label>Nazwa firmy<input type="text" name="company" required autocomplete="organization" placeholder="Studio Urody Anna"></label>
+            </div>
+            <div class="dwa">
+              <label>E-mail<input type="email" name="email" required autocomplete="email" placeholder="anna@firma.pl"></label>
+              <label>Telefon<input type="tel" name="phone" autocomplete="tel" placeholder="500 600 700"></label>
+            </div>
+            <div class="dwa">
+              <label>Branża<input type="text" name="branza" required placeholder="np. salon beauty"></label>
+              <label>Strona lub Instagram<input type="text" name="strona" placeholder="np. @twojafirma"></label>
+            </div>
+            <label>Na co chcesz sprzedawać vouchery?<textarea name="message" placeholder="np. zabiegi, masaże, karnety. Masz już konto Stripe i domenę?"></textarea></label>
+            <label class="zgoda"><input type="checkbox" name="zgoda" value="tak" required><span>Zgadzam się na kontakt w sprawie tej oferty. Zasady przetwarzania danych: <a href="/polityka-prywatnosci/">polityka prywatności</a>.</span></label>
+            <p class="form-blad" id="formBlad">Nie udało się wysłać. Spróbuj ponownie albo napisz na bartek@aiforbusiness24.com.</p>
+            <button type="submit" class="btn btn-ink">Rezerwuję miejsce →</button>
+          </form>
+          <div class="form-ok" id="formOk">
+            <h3>Dziękujemy! 🎁</h3>
+            <p style="margin-top:6px">Zgłoszenie dotarło. Odezwiemy się jeszcze dziś z listą materiałów i kolejnymi krokami.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <p>© 2026 AI for Business 24 · <a href="/">Strona główna</a> · <a href="/cennik/">Cennik</a> · <a href="/regulamin/">Regulamin</a> · <a href="/polityka-prywatnosci/">Polityka prywatności</a></p>
+</footer>
+
+<script>
+  // Ile miejsc zostało — zmieniaj tę liczbę po każdej sprzedaży.
+  const WOLNE = 6, WSZYSTKIE = 6;
+  document.getElementById('ile-miejsc').textContent = WOLNE + ' z ' + WSZYSTKIE;
+  document.getElementById('kropki').innerHTML = Array.from({ length: WSZYSTKIE }, (_, i) => `<i class="${i < WSZYSTKIE - WOLNE ? 'zajete' : ''}"></i>`).join('');
+  document.querySelectorAll('.zostalo').forEach(el => el.textContent = WOLNE > 0 ? `Zostało ${WOLNE} z ${WSZYSTKIE} miejsc w tej cenie. Kto pierwszy, ten lepszy.` : 'Wszystkie miejsca w tej cenie są zajęte. Zapisz się na listę rezerwową.');
+
+  const io = 'IntersectionObserver' in window && new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+  }), { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('on'));
+
+  const form = document.getElementById('formV');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = form.querySelector('button'); btn.disabled = true; btn.textContent = 'Wysyłam…';
+    document.getElementById('formBlad').style.display = 'none';
+    try {
+      const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!r.ok) throw new Error(r.status);
+      form.style.display = 'none'; document.getElementById('formOk').classList.add('on');
+    } catch {
+      document.getElementById('formBlad').style.display = 'block'; btn.disabled = false; btn.textContent = 'Rezerwuję miejsce →';
+    }
+  });
+</script>
+<script src="/czat-agent.js?v=4" defer></script>
+</body>
+</html>
