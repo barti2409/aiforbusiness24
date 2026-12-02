@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dziękujemy! Prześlij materiały | aiforbusiness24</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/agenci/agenci.css?v=10">
+  <style>
+    .hero { padding: 120px 0 30px; }
+    .ok-ikona { width: 64px; height: 64px; border-radius: 50%; background: var(--ok); color: #fff; display: grid; place-items: center; font-size: 2rem; margin: 0 auto 18px; }
+    .kroki-po { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 10px 0 40px; }
+    .kroki-po div { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+    .kroki-po b { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 1rem; margin-bottom: 4px; }
+    .kroki-po p { font-size: .88rem; }
+    .karta { max-width: 760px; margin: 0 auto 80px; background: var(--bg2); border: 1px solid var(--border); border-radius: 26px; padding: 32px; }
+    .karta h2 { font-size: 1.6rem; margin-bottom: 6px; }
+    .form-v { display: grid; gap: 12px; margin-top: 20px; }
+    .form-v .dwa { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-v label { display: grid; gap: 6px; font-size: .85rem; font-weight: 600; }
+    .form-v label small { font-weight: 400; color: var(--muted); }
+    .form-v input, .form-v textarea, .form-v select { font: 400 .95rem 'Inter', sans-serif; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--border-blue); background: #fff; color: #0A0A0A; width: 100%; }
+    .form-v input:focus, .form-v textarea:focus, .form-v select:focus { outline: 2px solid #0A0A0A; outline-offset: 1px; }
+    .form-v textarea { min-height: 84px; resize: vertical; }
+    .form-v button { justify-self: start; }
+    .form-ok { display: none; text-align: center; padding: 20px 0; }
+    .form-ok.on { display: block; }
+    .form-blad { color: #B91C1C; font-size: .88rem; display: none; }
+    @media (max-width: 700px) { .kroki-po, .form-v .dwa { grid-template-columns: 1fr; } .karta { padding: 22px; } }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="/" class="nav-logo">ai<span>for</span>business24</a>
+</nav>
+
+<header class="hero">
+  <div class="shell" style="text-align:center">
+    <div class="ok-ikona">✓</div>
+    <h1>Dziękujemy, miejsce jest Twoje! 🎁</h1>
+    <p class="lede">Płatność przeszła, a faktura i potwierdzenie są już w drodze na Twojego maila. Teraz jeszcze tylko jeden krok: prześlij materiały, a my od razu zabieramy się do pracy.</p>
+  </div>
+</header>
+
+<main>
+  <div class="shell">
+    <div class="kroki-po">
+      <div><b>1. Materiały</b><p>Wypełnij formularz poniżej. Zajmie Ci to 5 minut.</p></div>
+      <div><b>2. Konto Stripe</b><p>Napiszemy do Ciebie i przeprowadzimy przez założenie konta do płatności, jeśli go nie masz.</p></div>
+      <div><b>3. Gotowe w 48 h</b><p>Liczone od kompletu materiałów, zwykle szybciej. Wyślemy link do sprawdzenia.</p></div>
+    </div>
+
+    <div class="karta">
+      <h2>Materiały do strony</h2>
+      <p>Logo, zdjęcia i filmy najłatwiej wysłać linkiem do Dysku Google, Dropboxa lub WeTransfer. Możesz też odpisać z nimi na maila z potwierdzeniem.</p>
+      <form class="form-v" id="formM" action="https://formspree.io/f/mzdkzjnn" method="POST">
+        <input type="hidden" name="_subject" value="Materiały — strona z voucherami (opłacone)">
+        <input type="hidden" name="sesja_stripe" id="sesja">
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+        <div class="dwa">
+          <label>Imię i nazwisko<input type="text" name="name" required autocomplete="name"></label>
+          <label>E-mail (ten z płatności)<input type="email" name="email" required autocomplete="email"></label>
+        </div>
+        <div class="dwa">
+          <label>Nazwa firmy na voucherze<input type="text" name="firma" required></label>
+          <label>Telefon<input type="tel" name="phone" autocomplete="tel"></label>
+        </div>
+        <label>Dane firmy do regulaminu <small>(pełna nazwa, NIP, adres)</small><textarea name="dane_firmy" required></textarea></label>
+        <div class="dwa">
+          <label>Kwoty voucherów <small>(np. 100, 200, 300 zł)</small><input type="text" name="kwoty" placeholder="np. 150, 300, 500 zł + własna"></label>
+          <label>Ważność voucherów<select name="waznosc"><option>12 miesięcy</option><option>6 miesięcy</option><option>Inna (napiszę w uwagach)</option></select></label>
+        </div>
+        <label>Na jakie usługi będą vouchery?<textarea name="uslugi" placeholder="np. na dowolne usługi w salonie / na konkretne zabiegi"></textarea></label>
+        <div class="dwa">
+          <label>Domena<select name="domena"><option>Nowa domena .pl w cenie (podam propozycję)</option><option>Mam swoją domenę</option><option>Nie wiem, doradźcie</option></select></label>
+          <label>Propozycja nazwy domeny<input type="text" name="nazwa_domeny" placeholder="np. vouchery-twojafirma.pl"></label>
+        </div>
+        <div class="dwa">
+          <label>Konto Stripe<select name="stripe"><option>Nie mam, pomóżcie założyć</option><option>Mam konto Stripe</option></select></label>
+          <label>Strona, Instagram, kolory marki<input type="text" name="marka" placeholder="np. @twojafirma, róż i czerń"></label>
+        </div>
+        <label>Link do logo, zdjęć i filmów<input type="url" name="materialy" placeholder="https://drive.google.com/…"></label>
+        <label>Uwagi<textarea name="message" placeholder="Wszystko, co powinniśmy wiedzieć"></textarea></label>
+        <p class="form-blad" id="formBlad">Nie udało się wysłać. Spróbuj ponownie albo odpisz na maila z potwierdzeniem płatności.</p>
+        <button type="submit" class="btn btn-ink">Wyślij materiały →</button>
+      </form>
+      <div class="form-ok" id="formOk">
+        <h3 style="font-size:1.4rem">Mamy wszystko, ruszamy! 🚀</h3>
+        <p style="margin-top:6px">Odezwiemy się jeszcze dziś. Jeśli czegoś zabraknie, dopytamy mailowo.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <p>© 2026 AI for Business 24 · <a href="/">Strona główna</a> · <a href="/vouchery/">Oferta voucherów</a> · <a href="mailto:bartek@aiforbusiness24.com">bartek@aiforbusiness24.com</a></p>
+</footer>
+
+<script>
+  document.getElementById('sesja').value = new URLSearchParams(location.search).get('s') || '';
+  const form = document.getElementById('formM');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = form.querySelector('button'); btn.disabled = true; btn.textContent = 'Wysyłam…';
+    document.getElementById('formBlad').style.display = 'none';
+    try {
+      const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!r.ok) throw new Error(r.status);
+      form.style.display = 'none'; document.getElementById('formOk').classList.add('on');
+    } catch {
+      document.getElementById('formBlad').style.display = 'block'; btn.disabled = false; btn.textContent = 'Wyślij materiały →';
+    }
+  });
+</script>
+</body>
+</html>
