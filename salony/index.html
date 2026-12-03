@@ -215,6 +215,7 @@ footer a { color: var(--ink) }
       $("podpis").textContent = "Łączę…"; $("zadzwon").hidden = true; $("pisz").hidden = true;
       var opcje = {
         agentId: AGENT,
+        dynamicVariables: { kanal: tekst ? "czat" : "telefon" },
         onConnect: function () {
           aktywna = true; $("teraz").classList.add("aktywna"); krok(tekst ? "💬" : "📞", tekst ? "Czat z klientką" : "Odbiera telefon", "kreci");
           start = Date.now(); zegar = setInterval(czas, 500); czas(); $("podpis").textContent = tekst ? "Napisz pytanie poniżej" : "Rozmowa trwa · mów normalnie";
