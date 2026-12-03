@@ -385,5 +385,7 @@ pokazOpcje(); reset();
 // #graj w adresie: wszystko rusza samo (nagrywanie ekranu)
 if (location.hash === '#graj') { setTimeout(generuj, 800); setTimeout(wyslij, 4600); setTimeout(() => $('czat').querySelector('[data-k="ogl"]')?.click(), 12500) }
 </script>
+<script src="/demo/popup.js?v=1"></script>
+<script>AB24Popup.init({ strona: "demo-oferta", tytul: "Chcesz, żeby oferty składały się same?", opis: "Zostaw numer. Oddzwonię i pokażę, jak przygotować generator ofert z Twoim cennikiem.", firma: "Nazwa firmy", opoznienie: 45000 });</script>
 </body>
 </html>
