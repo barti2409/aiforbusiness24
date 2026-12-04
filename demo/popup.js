@@ -21,7 +21,7 @@
     d.innerHTML = '<div class="b"><button class="x" type="button" aria-label="Zamknij">×</button><span class="tag">AI for Business 24</span><h3 id="ab24p-t"></h3><p class="o"></p>' +
       '<form novalidate><input type="text" name="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">' +
       '<div class="d"><input type="text" name="imie" placeholder="Imię" autocomplete="given-name"><input type="email" name="email" placeholder="E-mail" autocomplete="email" required></div>' +
-      '<input type="text" name="firma" placeholder=""><input type="tel" name="telefon" placeholder="Telefon (opcjonalnie)" autocomplete="tel">' +
+      '<input type="text" name="firma" placeholder=""><input type="tel" name="telefon" placeholder="Numer WhatsApp (opcjonalnie)" autocomplete="tel">' +
       '<label class="z"><input type="checkbox" name="zgoda"><span>Zgadzam się na kontakt od AI for Business 24 w sprawie oferty (telefon, WhatsApp, e-mail). Zgodę mogę wycofać w każdej chwili.</span></label>' +
       '<p class="e"></p><button class="s" type="submit">Wyślij, odezwę się</button></form><div class="ok"><b>Dzięki! 🙌</b>Odezwę się najszybciej, jak to możliwe, zwykle tego samego dnia.<br>Bartek, AI for Business 24</div></div>';
     document.body.appendChild(d);
