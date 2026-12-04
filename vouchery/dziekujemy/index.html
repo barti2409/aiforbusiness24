@@ -100,7 +100,21 @@
   <p>© 2026 AI for Business 24 · <a href="/">Strona główna</a> · <a href="/vouchery/">Oferta voucherów</a> · <a href="mailto:bartek@aiforbusiness24.com">bartek@aiforbusiness24.com</a></p>
 </footer>
 
+<script src="/sledzenie.js?v=1"></script>
 <script>
+  // Zakup → Meta: Pixel (po zgodzie) + API konwersji przez panel; ten sam event_id = id sesji Stripe, raz na zakup.
+  (async () => {
+    const s = new URLSearchParams(location.search).get('s') || '';
+    if (!s.startsWith('cs_')) return;
+    try { if (localStorage.getItem('ab24_zakup_' + s)) return; } catch (e) {}
+    try {
+      const r = await fetch('https://panel-ab24.vercel.app/api/strona/zakup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ s, meta: ab24Meta(s) }) });
+      const j = await r.json();
+      if (!j.ok) return;
+      sledz('Purchase', { value: j.wartosc, currency: j.waluta, content_name: 'vouchery' }, s);
+      try { localStorage.setItem('ab24_zakup_' + s, '1'); } catch (e) {}
+    } catch (e) {}
+  })();
   document.getElementById('sesja').value = new URLSearchParams(location.search).get('s') || '';
   const form = document.getElementById('formM');
   form.addEventListener('submit', async e => {

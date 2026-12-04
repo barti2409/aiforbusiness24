@@ -32,7 +32,8 @@
     var f = d.querySelector("form"), err = d.querySelector(".e"), btn = d.querySelector("button.s");
     f.addEventListener("submit", async function (e) {
       e.preventDefault(); err.style.display = "none";
-      var b = { imie: f.imie.value.trim(), telefon: f.telefon.value.trim(), email: f.email.value.trim(), firma: f.firma.value.trim(), zgoda: f.zgoda.checked, hp: f.hp.value, t: T0, strona: cfg.strona };
+      var idL = window.ab24NoweId ? window.ab24NoweId() : "";
+      var b = { imie: f.imie.value.trim(), telefon: f.telefon.value.trim(), email: f.email.value.trim(), firma: f.firma.value.trim(), zgoda: f.zgoda.checked, hp: f.hp.value, t: T0, strona: cfg.strona, meta: window.ab24Meta ? window.ab24Meta(idL) : undefined };
       var blad = !b.imie ? "Podaj imię." : !b.email ? "Podaj e-mail." : !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(b.email) ? "Sprawdź adres e-mail." : !b.zgoda ? "Zaznacz zgodę na kontakt." : "";
       if (blad) { err.textContent = blad; err.style.display = "block"; return; }
       btn.disabled = true; btn.textContent = "Wysyłam…";
@@ -41,7 +42,7 @@
         var j = await r.json().catch(function () { return {}; });
         if (!r.ok) throw new Error(j.blad || "");
         f.style.display = "none"; d.querySelector(".ok").style.display = "block"; zapamietaj();
-        try { if (window.sledz) window.sledz("Lead"); if (window.fbq) window.fbq("track", "Lead"); if (window.gtag) window.gtag("event", "generate_lead", { strona: cfg.strona }); } catch (x) {}
+        try { if (window.sledz) window.sledz("Lead", { content_name: cfg.strona }, idL); } catch (x) {} /* Pixel tylko przez /sledzenie.js (zgoda); CAPI wysyła panel z tym samym idL */
       } catch (x) { err.textContent = x.message || "Nie udało się wysłać. Napisz na bartek@aiforbusiness24.com."; err.style.display = "block"; btn.disabled = false; btn.textContent = "Wyślij, odezwę się"; }
     });
   }

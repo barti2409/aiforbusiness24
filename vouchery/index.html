@@ -374,6 +374,12 @@
     }
   });
 </script>
+<script src="/sledzenie.js?v=1"></script>
+<script>
+  // Meta: kliknięcie w płatność Stripe = InitiateCheckout (zakup liczy /vouchery/dziekujemy/)
+  sledz("ViewContent", { content_name: "vouchery", value: PO_PROMO ? 2497 : 1467, currency: "PLN" });
+  document.querySelectorAll('a[href^="https://buy.stripe.com/"]').forEach(a => a.addEventListener("click", () => sledz("InitiateCheckout", { value: PO_PROMO ? 2497 : 1467, currency: "PLN" })));
+</script>
 <script src="/czat-agent.js?v=4" defer></script>
 </body>
 </html>

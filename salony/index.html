@@ -169,7 +169,8 @@ footer a { color: var(--ink) }
   <footer>Salon Hairmate by Czimi pokazujemy za zgodą właścicielki. Ceny w demo są przykładowe. <a href="/">AI for Business 24</a> · <a href="mailto:bartek@aiforbusiness24.com">bartek@aiforbusiness24.com</a></footer>
 </div>
 
-<script src="/demo/popup.js?v=2"></script>
+<script src="/sledzenie.js?v=1"></script>
+<script src="/demo/popup.js?v=3"></script>
 <script>AB24Popup.init({ strona: "salony", tytul: "Chcesz taką asystentkę w swoim salonie?", opis: "Zostaw e-mail. Odezwę się, dopytam o Twój cennik i pokażę, jak to wdrożyć u Ciebie.", firma: "Nazwa salonu lub gabinetu", opoznienie: 45000, przewiniecie: 2.6 });</script>
 <script src="https://cdn.jsdelivr.net/npm/@elevenlabs/client@1.35.0/dist/lib.iife.js"></script>
 <script>
@@ -217,7 +218,7 @@ footer a { color: var(--ink) }
         agentId: AGENT,
         dynamicVariables: { kanal: tekst ? "czat" : "telefon" },
         onConnect: function () {
-          aktywna = true; $("teraz").classList.add("aktywna"); krok(tekst ? "💬" : "📞", tekst ? "Czat z klientką" : "Odbiera telefon", "kreci");
+          aktywna = true; $("teraz").classList.add("aktywna"); if (window.sledz) sledz("Contact", { content_name: tekst ? "demo-czat" : "demo-glos" }); krok(tekst ? "💬" : "📞", tekst ? "Czat z klientką" : "Odbiera telefon", "kreci");
           start = Date.now(); zegar = setInterval(czas, 500); czas(); $("podpis").textContent = tekst ? "Napisz pytanie poniżej" : "Rozmowa trwa · mów normalnie";
           $("rozlacz").hidden = false; if (tekst) { $("wpisz").hidden = false; $("msg").focus(); } else animuj();
         },
