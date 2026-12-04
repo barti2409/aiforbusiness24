@@ -102,6 +102,30 @@ section.s h2 { margin: 0; text-align: center; font: 700 clamp(28px, 4.5vw, 42px)
 footer { text-align: center; color: var(--szary); font-size: 13px; padding: 40px 0 50px }
 footer a { color: var(--ink) }
 @media (prefers-reduced-motion: reduce) { .dym, .wiz.nowa, .aw.mowi::after, .krok .tx.nowy { animation: none } }
+/* po rozmowie + kalkulator strat (04.12.2026) */
+.po-rozm { background: var(--noc); color: #fff; border-radius: 22px; padding: 20px; margin-top: 16px; animation: wjazd .5s ease }
+@keyframes wjazd { from { opacity: 0; transform: translateY(12px) } }
+.po-rozm b { display: block; font: 700 19px "Space Grotesk", Inter, sans-serif; margin-bottom: 4px }
+.po-rozm p { margin: 0 0 14px; color: #c7c7cc; font-size: 14px }
+.po-rozm .r { display: flex; gap: 8px; flex-wrap: wrap }
+.po-rozm a, .po-rozm button { border: 0; border-radius: 99px; padding: 11px 16px; font: 700 14px Inter, sans-serif; cursor: pointer; text-decoration: none }
+.po-rozm .a1 { background: #fff; color: var(--ink) } .po-rozm .a2 { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.3) }
+.kalk { display: grid; grid-template-columns: 1.1fr .9fr; gap: 20px; background: #fff; border: 1px solid var(--linia); border-radius: 26px; padding: 26px }
+.kalk label { display: grid; gap: 6px; margin-bottom: 18px; font-weight: 600; font-size: 15px }
+.kalk .wr { display: flex; justify-content: space-between; gap: 10px; align-items: baseline }
+.kalk .w { font: 700 18px "Space Grotesk", Inter, sans-serif; color: #5e5ce6 }
+.kalk input { width: 100%; accent-color: #5e5ce6; height: 28px }
+.kalk small { color: var(--szary); font-weight: 400; font-size: 13px }
+.wyn { background: var(--noc); color: #fff; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; justify-content: center }
+.wyn .et { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #a9a9b2 }
+.wyn .kw { font: 700 clamp(36px, 7vw, 52px)/1 "Space Grotesk", Inter, sans-serif; margin: 8px 0 6px }
+.wyn p { margin: 0; color: #c7c7cc; font-size: 14px }
+.wyn .por { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.15); color: #fff }
+.wyn .por b { color: #7ee2a0 }
+.wyn .r { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px }
+.wyn .r a, .wyn .r button { border: 0; border-radius: 99px; padding: 11px 16px; font: 700 14px Inter, sans-serif; cursor: pointer; text-decoration: none; background: #fff; color: var(--ink) }
+.wyn .r a { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.3) }
+@media (max-width: 760px) { .kalk { grid-template-columns: 1fr; padding: 18px } }
 </style>
 </head>
 <body>
@@ -148,6 +172,11 @@ footer a { color: var(--ink) }
         <div id="lista"><div class="pusto">Wczytuję…</div></div>
         <div class="uwaga">To demo: ceny i godziny są przykładowe, a wizyty trafiają do kalendarza demo, nie do prawdziwego grafiku salonu Hairmate.</div>
       </section>
+      <section class="po-rozm" id="poRozm" hidden aria-live="polite">
+        <b>Tak samo odbierałaby u Ciebie 👆</b>
+        <p>Policz w 30 sekund, ile tracisz dziś na telefonach, których nie odbierasz.</p>
+        <div class="r"><a class="a1" href="#kalkulator">Policz, ile tracisz ↓</a><a class="a2" href="/salony/oferta/">Zobacz ofertę i cenę</a></div>
+      </section>
     </div>
   </div>
 
@@ -157,6 +186,25 @@ footer a { color: var(--ink) }
       <div class="karta"><div class="ikon">📞</div><h4>Odbiera telefony</h4><p>Gdy jesteś przy kliencie, odbiera ona. Żadna klientka nie idzie do salonu obok przez nieodebrane połączenie.</p></div>
       <div class="karta"><div class="ikon">💸</div><h4>Zna Twój cennik</h4><p>Odpowiada na pytania o ceny, czas zabiegów, parking i vouchery. Tak, jak Ty byś odpowiedziała.</p></div>
       <div class="karta"><div class="ikon">📅</div><h4>Zapisuje na wizyty</h4><p>Sprawdza wolne terminy i wpisuje wizytę do kalendarza. Także o 23:00 i w niedzielę.</p></div>
+    </div>
+  </section>
+
+  <section class="s" id="kalkulator" style="scroll-margin-top:20px">
+    <h2>Ile tracisz na nieodebranych telefonach?</h2>
+    <p style="color:var(--szary);margin:-6px auto 18px;text-align:center;max-width:560px">Przesuń suwaki według swojego salonu. To Twoje liczby, nie nasze obietnice.</p>
+    <div class="kalk">
+      <div>
+        <label><span class="wr">Ile telefonów dziennie nie odbierasz? <span class="w" id="wN">3</span></span><input type="range" id="kN" min="1" max="15" value="3"><small>W trakcie zabiegów, po godzinach i w dni wolne.</small></label>
+        <label><span class="wr">Średnia wartość wizyty <span class="w" id="wV">200 zł</span></span><input type="range" id="kV" min="50" max="800" step="10" value="200"></label>
+        <label><span class="wr">Ile z tych osób umówiłoby się, gdyby ktoś odebrał? <span class="w" id="wP">30%</span></span><input type="range" id="kP" min="10" max="80" step="5" value="30"><small>Liczymy 24 dni pracy w miesiącu.</small></label>
+      </div>
+      <div class="wyn" aria-live="polite">
+        <div class="et">Miesięcznie tracisz około</div>
+        <div class="kw" id="strata"></div>
+        <p id="wizyty"></p>
+        <div class="por">Asystentka kosztuje <b>590 zł miesięcznie</b>. <span id="zwrot"></span></div>
+        <div class="r"><button type="button" id="kalkChce">Chcę bezpłatny podgląd</button><a href="/salony/oferta/">Co dostajesz →</a></div>
+      </div>
     </div>
   </section>
 
@@ -184,6 +232,20 @@ footer a { color: var(--ink) }
   var paski = fala.querySelectorAll("i");
   var sesja = null, start = 0, zegar = null, anim = null, tekstowa = false, znane = null, nowe = {}, aktywna = false;
   $("chce").onclick = function () { AB24Popup.otworz(); };
+  $("kalkChce").onclick = function () { AB24Popup.otworz(); };
+  // Kalkulator strat: liczby wpisuje właścicielka, my tylko mnożymy (24 dni pracy).
+  (function () {
+    var zl = function (n) { return Math.round(n).toLocaleString("pl-PL").replace(/\s/g, "\u00a0") + "\u00a0zł"; }, ruszony = false;
+    function licz() {
+      var n = +$("kN").value, v = +$("kV").value, p = +$("kP").value / 100, wiz = n * 24 * p, zw = Math.ceil(590 / v);
+      $("wN").textContent = n; $("wV").textContent = zl(v); $("wP").textContent = Math.round(p * 100) + "%";
+      $("strata").textContent = zl(wiz * v);
+      $("wizyty").textContent = "To ok. " + Math.round(wiz) + " wizyt miesięcznie, które trafiają do innych salonów.";
+      $("zwrot").textContent = "Zwraca się już po " + zw + (zw === 1 ? " złapanej wizycie." : " złapanych wizytach.");
+    }
+    ["kN", "kV", "kP"].forEach(function (id) { $(id).addEventListener("input", function () { licz(); if (!ruszony && window.sledz) { ruszony = true; sledz("Kalkulator", { content_name: "salony-demo" }); } }); });
+    licz();
+  })();
 
   function dym(t, kto) { var d = document.createElement("div"); d.className = "dym " + kto; d.textContent = t; rozmowa.appendChild(d); rozmowa.scrollTop = rozmowa.scrollHeight; }
   function czas() { var s = Math.floor((Date.now() - start) / 1000); $("czas").textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
@@ -241,7 +303,7 @@ footer a { color: var(--ink) }
     $("rozlacz").hidden = true; $("wpisz").hidden = true; $("zadzwon").hidden = false; $("pisz").hidden = false; $("podpis").textContent = "Rozmowa zakończona · możesz zacząć od nowa";
     if (sesja) dym("Rozmowa zakończona", "sys");
     aktywna = false; $("teraz").classList.remove("aktywna"); if ($("krok-tx").textContent !== "Wizyta w kalendarzu") krok("☎️", "Rozmowa zakończona");
-    var byla = !!sesja; sesja = null; odswiez(); AB24Popup.wstrzymaj = false; if (byla) AB24Popup.poRozmowie();
+    var byla = !!sesja; sesja = null; odswiez(); AB24Popup.wstrzymaj = false; if (byla) { AB24Popup.poRozmowie(); $("poRozm").hidden = false; }
   }
   $("zadzwon").onclick = function () { polacz(false); };
   $("pisz").onclick = function () { polacz(true); };
