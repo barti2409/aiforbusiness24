@@ -242,4 +242,5 @@
   </url>
   <url><loc>https://aiforbusiness24.com/regulamin/</loc></url>
   <url><loc>https://aiforbusiness24.com/polityka-prywatnosci/</loc></url>
+  <url><loc>https://aiforbusiness24.com/salony/oferta/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
