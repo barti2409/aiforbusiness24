@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Asystentka głosowa AI dla salonu — oferta i cena | aiforbusiness24</title>
-  <meta name="description" content="Asystentka AI odbiera telefony, których nie odbierasz w trakcie zabiegu: podaje ceny z Twojego cennika, odpowiada na pytania i przyjmuje zapisy. Wdrożenie 1 990 zł, abonament 590 zł/mies., bez długiej umowy.">
+  <title>Asystentka głosowa AI dla salonu — odbiera telefony, gdy Ty pracujesz | aiforbusiness24</title>
+  <meta name="description" content="Asystentka AI odbiera telefony, których nie odbierasz w trakcie zabiegu: podaje ceny z Twojego cennika, odpowiada na pytania i przyjmuje zapisy, także wieczorem i w weekend. Bezpłatny podgląd na Twoim cenniku. Wdrożenie 1 990 zł, 590 zł/mies., bez długiej umowy.">
   <link rel="canonical" href="https://aiforbusiness24.com/salony/oferta/">
-  <meta property="og:title" content="Asystentka głosowa AI dla salonu — oferta">
-  <meta property="og:description" content="Odbiera telefony, których nie odbierasz. Ceny z Twojego cennika, zapisy, powiadomienia. Wdrożenie 1 990 zł + 590 zł/mies.">
+  <meta property="og:title" content="Asystentka, która odbiera telefon, gdy Ty masz ręce w farbie">
+  <meta property="og:description" content="Ceny z Twojego cennika, zapisy, powiadomienia. Bezpłatny podgląd na Twoim cenniku.">
   <meta property="og:url" content="https://aiforbusiness24.com/salony/oferta/">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -140,21 +140,66 @@
     @media (prefers-reduced-motion: reduce) { .puls { animation: none; } .tel { transition: none; } }
   </style>
   <style>
-    /* oferta asystentki (04.12.2026) — dodatki do stylu strony /vouchery */
+    /* Oferta asystentki — wersja sprzedażowa (04.12.2026). Bez wymyślonych wyników i opinii: liczby w kalkulatorze wpisuje klientka. */
+    .gr { background: linear-gradient(90deg,#0A84FF,#5E5CE6 35%,#BF5AF2 65%,#FF375F); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .zaufanie { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; font-size: .88rem; color: var(--muted); }
+    .zaufanie span::before { content: "✓ "; color: var(--ok); font-weight: 700; }
     .rozmowa { background: #0A0A0A; color: #fff; border-radius: 28px; padding: 26px; display: grid; gap: 12px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.45); }
     .rozmowa .nag { display: flex; align-items: center; gap: 12px; font-size: .85rem; color: rgba(255,255,255,.65); }
     .rozmowa .nag b { color: #fff; font: 600 1rem 'Space Grotesk', sans-serif; display: block; }
     .rozmowa .ikona { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg,#0A84FF,#BF5AF2 60%,#FF375F); display: grid; place-items: center; font-size: 1.2rem; }
-    .dym { max-width: 86%; padding: 11px 14px; border-radius: 18px; font-size: .92rem; line-height: 1.4; }
+    .dym { max-width: 86%; padding: 11px 14px; border-radius: 18px; font-size: .92rem; line-height: 1.4; opacity: 0; transform: translateY(8px); animation: dym .5s ease forwards; }
     .dym.k { background: #2C2C2E; justify-self: end; border-bottom-right-radius: 6px; }
     .dym.a { background: #fff; color: #0A0A0A; border-bottom-left-radius: 6px; }
     .dym.s { background: rgba(48,209,88,.16); color: #7EE2A0; font-size: .82rem; justify-self: center; text-align: center; }
-    .dwa-tryby { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .tryb { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
-    .tryb h3 { font-size: 1.05rem; margin-bottom: 6px; }
-    .tryb p { font-size: .9rem; }
-    .tryb .tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; background: var(--bg2); border: 1px solid var(--border); margin-bottom: 10px; }
-    @media (max-width: 700px) { .dwa-tryby { grid-template-columns: 1fr; } }
+    .dym:nth-child(2){animation-delay:.3s}.dym:nth-child(3){animation-delay:1.1s}.dym:nth-child(4){animation-delay:1.9s}.dym:nth-child(5){animation-delay:2.7s}.dym:nth-child(6){animation-delay:3.5s}.dym:nth-child(7){animation-delay:4.2s}
+    @keyframes dym { to { opacity: 1; transform: none; } }
+
+    .bole { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .bol { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+    .bol .em { font-size: 1.8rem; display: block; margin-bottom: 8px; }
+    .bol h3 { font-size: 1.05rem; margin-bottom: 4px; }
+    .bol p { font-size: .9rem; }
+
+    .kalk { display: grid; grid-template-columns: 1.1fr .9fr; gap: 22px; background: var(--bg2); border: 1px solid var(--border); border-radius: 26px; padding: 30px; }
+    .kalk label { display: grid; gap: 8px; margin-bottom: 20px; font-weight: 600; font-size: .95rem; }
+    .kalk label span.w { font: 700 1.15rem 'Space Grotesk', sans-serif; color: var(--blue); }
+    .kalk .wiersz { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .kalk input[type=range] { width: 100%; accent-color: #5E5CE6; height: 28px; }
+    .kalk small { color: var(--muted); font-weight: 400; font-size: .8rem; }
+    .wynik { background: #0A0A0A; color: #fff; border-radius: 22px; padding: 26px; display: flex; flex-direction: column; justify-content: center; }
+    .wynik .et { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+    .wynik .kw { font: 700 clamp(2.4rem, 6vw, 3.4rem)/1 'Space Grotesk', sans-serif; margin: 10px 0 6px; }
+    .wynik p { color: rgba(255,255,255,.72); font-size: .92rem; }
+    .wynik .por { margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.15); font-size: .95rem; color: #fff; }
+    .wynik .por b { color: #7EE2A0; }
+
+    .demo-cta { display: grid; grid-template-columns: 1.2fr .8fr; gap: 24px; align-items: center; background: #0A0A0A; color: #fff; border-radius: 26px; padding: 34px; }
+    .demo-cta h2 { color: #fff; }
+    .demo-cta p { color: rgba(255,255,255,.72); }
+    .demo-cta .btn { background: #fff; color: #0A0A0A; text-align: center; }
+    .sluchawka { width: 96px; height: 96px; border-radius: 50%; background: #30D158; display: grid; place-items: center; font-size: 2.6rem; margin: 0 auto 14px; box-shadow: 0 0 0 0 rgba(48,209,88,.6); animation: ring 2s infinite; }
+    @keyframes ring { 70% { box-shadow: 0 0 0 26px rgba(48,209,88,0); } 100% { box-shadow: 0 0 0 0 rgba(48,209,88,0); } }
+
+    .porownanie { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 26px; }
+    .porownanie div { border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; background: var(--card-bg); }
+    .porownanie div.my { border: 2px solid #5E5CE6; }
+    .porownanie b { display: block; font: 700 1.25rem 'Space Grotesk', sans-serif; margin: 4px 0; }
+    .porownanie small { color: var(--muted); font-size: .82rem; }
+    .ryzyko { display: flex; gap: 16px; align-items: center; background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 20px; padding: 20px 22px; margin-top: 22px; }
+    .ryzyko .em { font-size: 2rem; }
+    .ryzyko p { font-size: .95rem; color: #14532D; }
+
+    .pasek-cta { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 50; display: none; gap: 8px; }
+    .pasek-cta a { flex: 1; text-align: center; padding: 14px; border-radius: 99px; font-weight: 700; font-size: .95rem; text-decoration: none; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+    .pasek-cta .a1 { background: #0A0A0A; color: #fff; }
+    .pasek-cta .a2 { background: #30D158; color: #0A0A0A; flex: .55; }
+
+    @media (max-width: 900px) { .kalk, .demo-cta { grid-template-columns: 1fr; } .bole, .porownanie { grid-template-columns: 1fr; } }
+    .pasek-cta { transform: translateY(120%); transition: transform .3s ease; }
+    .pasek-cta.on { transform: none; }
+    @media (max-width: 700px) { .pasek-cta { display: flex; } body { padding-bottom: 74px; } .kalk, .demo-cta { padding: 22px; } }
+    @media (prefers-reduced-motion: reduce) { .dym { animation: none; opacity: 1; transform: none; } .sluchawka { animation: none; } }
   </style>
   <script type="application/ld+json">
   {
@@ -172,32 +217,32 @@
 <nav class="nav">
   <a href="/" class="nav-logo">ai<span>for</span>business24</a>
   <ul class="nav-links">
-    <li><a href="/salony/">Wypróbuj asystentkę</a></li>
+    <li><a href="#kalkulator">Ile tracisz</a></li>
     <li><a href="#cena">Cena</a></li>
     <li><a href="#pytania">Pytania</a></li>
-    <li><a href="#" class="nav-cta" onclick="AB24Popup.otworz();return false">Chcę podgląd</a></li>
+    <li><a href="#" class="nav-cta" data-podglad>Bezpłatny podgląd</a></li>
   </ul>
 </nav>
 
 <header class="hero">
   <div class="shell hero-v">
     <div>
-      <h1>Asystentka, która odbiera telefon, gdy Ty masz ręce w farbie</h1>
-      <p class="lede">Klientka dzwoni w trakcie zabiegu, nikt nie odbiera, więc pisze do salonu obok. Asystentka głosowa AI <strong>odbiera telefony, których nie odbierasz</strong>, podaje ceny z Twojego cennika, odpowiada na pytania i przyjmuje zapisy. Także wieczorem i w weekend.</p>
+      <h1>Każdy nieodebrany telefon to klientka <span class="gr">w salonie obok</span></h1>
+      <p class="lede">Asystentka głosowa AI odbiera telefony, gdy Ty masz ręce w farbie. Podaje ceny z <strong>Twojego cennika</strong>, odpowiada na pytania i przyjmuje zapisy. Także wieczorem, w niedzielę i w święta.</p>
       <div class="akcje">
-        <a href="#" class="btn btn-primary" onclick="AB24Popup.otworz();return false">Chcę podgląd na moim cenniku →</a>
-        <a href="/salony/" class="btn btn-line">Porozmawiaj z asystentką</a>
+        <a href="#" class="btn btn-primary" data-podglad>Chcę bezpłatny podgląd →</a>
+        <a href="/salony/" class="btn btn-line">📞 Zadzwoń do asystentki teraz</a>
       </div>
-      <p style="margin-top:16px;font-size:.88rem">Podgląd na Twoim cenniku jest bezpłatny i do niczego nie zobowiązuje. Oferta dla firm (B2B).</p>
+      <div class="zaufanie"><span>Podgląd za 0 zł</span><span>Bez długiej umowy</span><span>Nie zmieniasz numeru</span></div>
     </div>
     <div class="rozmowa" aria-hidden="true">
-      <div class="nag"><div class="ikona">📞</div><div><b>Asystentka salonu</b>odbiera połączenie · 21:40</div></div>
+      <div class="nag"><div class="ikona">📞</div><div><b>Asystentka Twojego salonu</b>odbiera połączenie · 21:40</div></div>
       <div class="dym a">Dzień dobry, salon Twoja Nazwa, w czym mogę pomóc?</div>
       <div class="dym k">Ile kosztuje koloryzacja na średnie włosy?</div>
-      <div class="dym a">Koloryzacja na średnie włosy kosztuje od 350 zł i trwa około dwóch i pół godziny. Kiedy pani pasuje?</div>
+      <div class="dym a">Od 350 zł, trwa około dwóch i pół godziny. Kiedy pani pasuje?</div>
       <div class="dym k">Wtorek po szesnastej albo środa rano.</div>
-      <div class="dym a">Super, przekazuję zgłoszenie. Salon potwierdzi termin SMS-em.</div>
-      <div class="dym s">✓ Zgłoszenie u Ciebie w telefonie</div>
+      <div class="dym a">Super, przekazuję. Salon potwierdzi termin SMS-em.</div>
+      <div class="dym s">✓ Nowa klientka u Ciebie w telefonie</div>
     </div>
   </div>
 </header>
@@ -206,73 +251,112 @@
   <div class="shell">
 
     <section class="sekcja reveal">
-      <h2>Jak to działa</h2>
-      <p class="pod">Niczego nie zmieniasz w salonie. Asystentka łapie tylko te telefony, które dziś przepadają.</p>
-      <div class="kroki">
-        <div class="krok"><h3>Klientka dzwoni</h3><p>Na Twój zwykły numer salonu, jak zawsze. Jeśli odbierzesz, rozmawiasz normalnie.</p></div>
-        <div class="krok"><h3>Nie odbierasz</h3><p>Po kilku sygnałach telefon sam przekierowuje połączenie do asystentki. Ustawisz to raz u operatora.</p></div>
-        <div class="krok"><h3>Asystentka rozmawia</h3><p>Podaje ceny i godziny z Twojego cennika, odpowiada na pytania i przyjmuje zapis.</p></div>
-        <div class="krok"><h3>Dostajesz zgłoszenie</h3><p>Imię, telefon, usługa i pasujące terminy trafiają do Ciebie i do panelu.</p></div>
+      <h2>Znasz to?</h2>
+      <div class="bole">
+        <div class="bol"><span class="em">🎨</span><h3>Telefon dzwoni w trakcie koloryzacji</h3><p>Nie odbierzesz z farbą na rękach. Klientka nie czeka, dzwoni gdzie indziej.</p></div>
+        <div class="bol"><span class="em">🌙</span><h3>Pytania wieczorem i w weekend</h3><p>Klientki szukają terminu wtedy, kiedy mają czas, czyli wtedy, kiedy salon jest zamknięty.</p></div>
+        <div class="bol"><span class="em">🔁</span><h3>Ciągle te same pytania</h3><p>„Ile kosztuje?”, „Macie coś w sobotę?”, „Gdzie zaparkować?”. Kilkanaście razy dziennie.</p></div>
+      </div>
+    </section>
+
+    <section class="sekcja reveal" id="kalkulator" style="scroll-margin-top:80px">
+      <h2>Policz, ile Cię to kosztuje</h2>
+      <p class="pod">Przesuń suwaki według swojego salonu. To Twoje liczby, nie nasze obietnice.</p>
+      <div class="kalk">
+        <div>
+          <label><span class="wiersz">Ile telefonów dziennie nie odbierasz? <span class="w" id="wN">3</span></span><input type="range" id="kN" min="1" max="15" value="3"><small>W trakcie zabiegów, po godzinach i w dni wolne.</small></label>
+          <label><span class="wiersz">Średnia wartość wizyty <span class="w" id="wV">200 zł</span></span><input type="range" id="kV" min="50" max="800" step="10" value="200"></label>
+          <label><span class="wiersz">Ile z tych osób umówiłoby się, gdyby ktoś odebrał? <span class="w" id="wP">30%</span></span><input type="range" id="kP" min="10" max="80" step="5" value="30"><small>Liczymy 24 dni pracy w miesiącu.</small></label>
+        </div>
+        <div class="wynik" aria-live="polite">
+          <div class="et">Miesięcznie tracisz około</div>
+          <div class="kw" id="strata">4 320 zł</div>
+          <p id="wizyty">To ok. 22 wizyty, które trafiają do innych salonów.</p>
+          <div class="por">Asystentka kosztuje <b>590 zł miesięcznie</b>. <span id="zwrot">Zwraca się po 3 złapanych wizytach.</span></div>
+        </div>
       </div>
     </section>
 
     <section class="sekcja reveal">
-      <h2>Działa z Twoim kalendarzem</h2>
-      <p class="pod">Niezależnie od tego, gdzie prowadzisz zapisy, klientka dostaje odpowiedź, a Ty gotową wizytę.</p>
-      <div class="dwa-tryby">
-        <div class="tryb"><span class="tag">Salon na Booksy</span><h3>Gotowy zapis prosto na Twój telefon</h3><p>Asystentka zbiera usługę, pasujące terminy, imię i numer klientki i od razu wysyła Ci gotowy zapis. Wpisujesz go do Booksy w kilka sekund, a Booksy sam wyśle klientce potwierdzenie i przypomnienie. Klientka nie przepada, a Ty nie odrywasz się od zabiegu.</p></div>
-        <div class="tryb"><span class="tag">Google Calendar lub bez kalendarza</span><h3>Asystentka zapisuje wizytę sama</h3><p>Sprawdza wolne terminy w kalendarzu i od razu zapisuje klientkę, tak jak w <a href="/salony/">demo na naszej stronie</a>. Ty widzisz gotową wizytę.</p></div>
+      <div class="demo-cta">
+        <div>
+          <div class="label" style="color:#7EE2A0">Sprawdź sama, zanim cokolwiek zdecydujesz</div>
+          <h2>Zadzwoń do asystentki przykładowego salonu</h2>
+          <p>Zapytaj o cenę, o wolny termin w sobotę albo o parking, tak jak Twoja klientka. Rozmowa w przeglądarce, za darmo, bez podawania danych.</p>
+        </div>
+        <div style="text-align:center">
+          <div class="sluchawka">📞</div>
+          <a href="/salony/" class="btn">Porozmawiaj z asystentką →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sekcja reveal">
+      <h2>Jak to działa</h2>
+      <p class="pod">Niczego nie zmieniasz w salonie. Asystentka łapie tylko te telefony, które dziś przepadają.</p>
+      <div class="kroki">
+        <div class="krok"><h3>Klientka dzwoni na Twój numer</h3><p>Jak zawsze. Jeśli odbierzesz, rozmawiasz normalnie.</p></div>
+        <div class="krok"><h3>Nie odbierasz</h3><p>Po kilku sygnałach połączenie samo przechodzi do asystentki. Ustawiamy to razem raz, u Twojego operatora.</p></div>
+        <div class="krok"><h3>Asystentka rozmawia</h3><p>Ceny i godziny z Twojego cennika, odpowiedzi na pytania, zapis na wizytę.</p></div>
+        <div class="krok"><h3>Masz nową klientkę</h3><p>Imię, telefon, usługa i termin od razu trafiają do Ciebie.</p></div>
       </div>
     </section>
 
     <section class="sekcja reveal" id="cena" style="scroll-margin-top:80px">
-      <h2>Co dostajesz</h2>
-      <p class="pod">Jedna usługa, jedna cena. Bez długiej umowy.</p>
+      <h2>Ile to kosztuje</h2>
+      <p class="pod">Mniej niż jedna wizyta koloryzacji miesięcznie za kogoś, kto odbiera każdy telefon.</p>
+      <div class="porownanie">
+        <div><small>Recepcjonistka na etat</small><b>kilka tysięcy zł / mies.</b><small>tylko w godzinach pracy, urlopy, zwolnienia</small></div>
+        <div><small>Nieodebrane telefony</small><b>klientki u konkurencji</b><small>policz wyżej, ile to u Ciebie</small></div>
+        <div class="my"><small>Asystentka AI</small><b>590 zł / mies.</b><small>24/7, bez urlopów, zna Twój cennik</small></div>
+      </div>
       <div class="oferta">
         <div class="co">
-          <div><h3>Asystentka nauczona Twojego salonu</h3><p>Twój cennik, usługi, czas trwania, godziny, adres i odpowiedzi na najczęstsze pytania klientek.</p></div>
-          <div><h3>Naturalny głos po polsku</h3><p>Rozmawia ciepło, jak dobra recepcjonistka. Zapytana, mówi szczerze, że jest asystentką AI.</p></div>
-          <div><h3>Numer dla asystentki i przekierowanie</h3><p>Dostajesz numer, na który przekierujesz nieodebrane połączenia. Pomagamy ustawić to u Twojego operatora.</p></div>
-          <div><h3>Zgłoszenia od razu u Ciebie</h3><p>Każdy zapis albo zgłoszenie od razu trafia do Ciebie, a sprawy pilne są wyraźnie oznaczone.</p></div>
-          <div><h3>Panel z historią</h3><p>Lista zgłoszeń i wizyt ze statusem: nowe, wpisane, potwierdzone. Widzisz, ile klientek złapała asystentka.</p></div>
-          <div><h3>Zmiany w cenniku na bieżąco</h3><p>Zmieniasz ceny albo godziny? Piszesz do nas, a asystentka zna nowe dane jeszcze tego samego dnia.</p></div>
+          <div><h3>Zna Twój salon</h3><p>Twój cennik, usługi, czas trwania, godziny, adres i odpowiedzi na najczęstsze pytania.</p></div>
+          <div><h3>Naturalny głos po polsku</h3><p>Ciepło, jak dobra recepcjonistka. Zapytana, mówi szczerze, że jest asystentką AI.</p></div>
+          <div><h3>Bez zmiany numeru</h3><p>Klientki dzwonią tam, gdzie zawsze. Przekierowanie ustawiamy razem.</p></div>
+          <div><h3>Nowe klientki od razu u Ciebie</h3><p>Każdy zapis trafia do Ciebie od razu, a sprawy pilne są wyraźnie oznaczone.</p></div>
+          <div><h3>Działa z Twoim kalendarzem</h3><p>Booksy, Google Calendar, papierowy zeszyt. Dopasujemy sposób zapisu do Ciebie.</p></div>
+          <div><h3>Zmiany cennika na bieżąco</h3><p>Zmieniasz ceny albo godziny? Piszesz do nas, a asystentka zna nowe dane.</p></div>
         </div>
         <aside class="cena-v">
-          <div class="et">Wdrożenie</div>
-          <div class="kw">1 990 <small>zł</small></div>
-          <p>Jednorazowo: nauczenie asystentki Twojego salonu, numer, przekierowanie i testy przed startem.</p>
-          <div class="et" style="margin-top:22px">Abonament</div>
-          <div class="kw" style="font-size:2.4rem">590 <small>zł / mies.</small></div>
-          <p>Działanie asystentki, panel, zmiany cennika i 300 minut rozmów miesięcznie (to ok. 150 rozmów po 2 minuty). Każda kolejna minuta 1 zł.</p>
+          <div class="et">Abonament</div>
+          <div class="kw">590 <small>zł / mies.</small></div>
+          <p>W tym 300 minut rozmów miesięcznie (ok. 150 rozmów). Każda kolejna minuta 1 zł.</p>
+          <div class="et" style="margin-top:18px">Wdrożenie, jednorazowo</div>
+          <div class="kw" style="font-size:2rem">1 990 <small>zł</small></div>
+          <p>Nauczenie asystentki Twojego salonu, numer, przekierowanie i testy przed startem.</p>
           <ul>
             <li>📞 Odbiera 24/7, także w weekendy</li>
             <li>📝 Bez umowy na czas określony</li>
-            <li>↩️ Wypowiedzenie z miesięcznym okresem</li>
+            <li>↩️ Rezygnujesz z miesięcznym wypowiedzeniem</li>
             <li>🏢 Dla firm (B2B), faktura</li>
           </ul>
-          <a href="#" class="btn" onclick="AB24Popup.otworz();return false">Chcę podgląd na moim cenniku</a>
-          <p style="margin-top:12px;text-align:center;font-size:.82rem">Najpierw bezpłatny podgląd, decydujesz po nim.</p>
+          <a href="#" class="btn" data-podglad>Chcę bezpłatny podgląd</a>
+          <p style="margin-top:12px;text-align:center;font-size:.82rem">Płacisz dopiero, gdy podgląd Ci się spodoba.</p>
         </aside>
       </div>
+      <div class="ryzyko"><span class="em">🛡️</span><p><strong>Zero ryzyka na start.</strong> Najpierw za darmo przygotowujemy asystentkę na Twoim cenniku. Dzwonisz, sprawdzasz, pytasz o co chcesz. Decydujesz dopiero wtedy, a jeśli nie, nic nie płacisz.</p></div>
     </section>
 
     <section class="sekcja reveal">
-      <h2>Jak zaczynamy</h2>
-      <p class="pod">Zanim zapłacisz cokolwiek, słyszysz asystentkę na swoim cenniku.</p>
+      <h2>Start w 3 krokach</h2>
       <div class="potrzebne">
-        <div><h3>1. Bezpłatny podgląd</h3><p>Podsyłasz link do Booksy albo Instagrama. Przygotowujemy asystentkę na Twoim cenniku, dzwonisz i sprawdzasz.</p></div>
-        <div><h3>2. Krótka rozmowa</h3><p>15 minut: ustalamy, co ma mówić, jak przekazywać zgłoszenia i jak działa Twój kalendarz.</p></div>
-        <div><h3>3. Start</h3><p>Dopracowujemy asystentkę, ustawiamy przekierowanie i testujemy razem. Potem odbiera już prawdziwe telefony.</p></div>
+        <div><h3>1. Zostaw kontakt</h3><p>Imię, e-mail i nazwa salonu albo link do Booksy lub Instagrama. 30 sekund.</p></div>
+        <div><h3>2. Sprawdź podgląd</h3><p>Przygotowujemy asystentkę na Twoim cenniku. Dzwonisz do niej z telefonu i słyszysz, jak rozmawia z Twoimi klientkami.</p></div>
+        <div><h3>3. Startujemy</h3><p>15 minut rozmowy, ustawienie przekierowania i asystentka odbiera prawdziwe telefony.</p></div>
       </div>
+      <div style="text-align:center;margin-top:26px"><a href="#" class="btn btn-primary" data-podglad>Chcę bezpłatny podgląd →</a></div>
     </section>
 
     <section class="sekcja reveal faq" id="pytania" style="scroll-margin-top:80px">
       <h2>Pytania</h2>
-      <details><summary>Czy klientki zorientują się, że to AI?</summary><p>Asystentka mówi naturalnie, ale nie udaje człowieka: zapytana wprost, mówi, że jest asystentką AI salonu. Klientkom zwykle zależy na tym, żeby ktoś odebrał i podał cenę oraz termin.</p></details>
+      <details><summary>Czy klientki zorientują się, że to AI?</summary><p>Asystentka mówi naturalnie, ale nie udaje człowieka: zapytana wprost, mówi, że jest asystentką AI salonu. Klientkom zwykle zależy na tym, żeby ktoś odebrał i podał cenę oraz termin, a nie na tym, kto odbiera.</p></details>
       <details><summary>Czy muszę zmieniać numer telefonu?</summary><p>Nie. Klientki dzwonią na Twój numer jak dotąd. U operatora ustawiasz przekierowanie „gdy nie odbieram”, a nieodebrane połączenia trafiają do asystentki. Pomagamy to ustawić.</p></details>
-      <details><summary>Mam Booksy. Czy to ma sens?</summary><p>Tak. Asystentka odbiera telefon, gdy Ty pracujesz, i wysyła Ci gotowy zapis z pasującymi terminami. Wpisujesz go do Booksy w kilka sekund, a Booksy sam wysyła klientce potwierdzenie. Klientka nie przepada, a Ty nie odbierasz telefonu w trakcie zabiegu.</p></details>
+      <details><summary>Mam Booksy. Czy to ma sens?</summary><p>Tak. Asystentka odbiera telefon, gdy Ty pracujesz, i wysyła Ci gotowy zapis z pasującymi terminami. Wpisujesz go do Booksy w kilka sekund, a Booksy sam wysyła klientce potwierdzenie. Klientka nie przepada, a Ty nie odrywasz się od zabiegu.</p></details>
       <details><summary>Co, jeśli klientka zapyta o coś, czego asystentka nie wie?</summary><p>Nie zgaduje. Mówi, że przekaże pytanie do salonu i ktoś oddzwoni, a Ty dostajesz zgłoszenie z tym pytaniem.</p></details>
-      <details><summary>Co się dzieje po 300 minutach?</summary><p>Asystentka dalej odbiera, a każda kolejna minuta kosztuje 1 zł. W panelu widzisz, ile minut zostało w danym miesiącu.</p></details>
+      <details><summary>Ile czasu zajmuje start?</summary><p>Podgląd na Twoim cenniku przygotowujemy zwykle w 1–2 dni robocze. Po Twojej decyzji dopracowujemy asystentkę i ustawiamy przekierowanie.</p></details>
+      <details><summary>Co się dzieje po 300 minutach?</summary><p>Asystentka dalej odbiera, a każda kolejna minuta kosztuje 1 zł. 300 minut to około 150 rozmów po 2 minuty.</p></details>
       <details><summary>Czy mogę zrezygnować?</summary><p>Tak. Nie ma umowy na czas określony: rezygnujesz z miesięcznym wypowiedzeniem, a przekierowanie wyłączasz u operatora jednym kodem.</p></details>
       <details><summary>Jak wygląda faktura?</summary><p>Fakturę wystawia AI for Business 24 LLC (USA). Podane kwoty to kwoty końcowe, bez doliczanego VAT. Firmy będące czynnymi podatnikami VAT rozliczają je jako import usług, a szczegóły warto potwierdzić z księgową.</p></details>
     </section>
@@ -280,13 +364,12 @@
     <section class="sekcja reveal">
       <div class="przyklad">
         <div>
-          <div class="label" style="color:#F58BBE">Sprawdź sama</div>
-          <h2>Porozmawiaj z asystentką na żywo</h2>
-          <p>Na stronie demo zadzwoń do asystentki przykładowego salonu i zapytaj o cenę albo wolny termin, tak jak zrobiłaby to Twoja klientka.</p>
-          <p style="margin-top:18px"><a href="/salony/">Wypróbuj asystentkę →</a></p>
+          <div class="label" style="color:#F58BBE">Ostatni krok</div>
+          <h2>Usłysz swoją asystentkę, zanim zapłacisz złotówkę</h2>
+          <p>Zostaw kontakt, a przygotujemy asystentkę na Twoim cenniku. Bez zobowiązań.</p>
         </div>
         <div style="display:grid;gap:12px">
-          <a href="#" class="btn" style="background:#fff;color:#0A0A0A;text-align:center" onclick="AB24Popup.otworz();return false">Chcę podgląd na moim cenniku</a>
+          <a href="#" class="btn" style="background:#fff;color:#0A0A0A;text-align:center" data-podglad>Chcę bezpłatny podgląd →</a>
           <p style="text-align:center;font-size:.88rem">albo napisz: <a href="mailto:bartek@aiforbusiness24.com">bartek@aiforbusiness24.com</a></p>
         </div>
       </div>
@@ -294,6 +377,8 @@
 
   </div>
 </main>
+
+<div class="pasek-cta"><a href="#" class="a1" data-podglad>Bezpłatny podgląd</a><a href="/salony/" class="a2">📞 Zadzwoń</a></div>
 
 <footer class="foot">
   <p>© 2026 AI for Business 24 · <a href="/">Strona główna</a> · <a href="/salony/">Demo asystentki</a> · <a href="/regulamin/">Regulamin</a> · <a href="/polityka-prywatnosci/">Polityka prywatności</a></p>
@@ -304,11 +389,28 @@
     if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
   }), { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('on'));
+
+  // Kalkulator: liczby wpisuje klientka, my tylko mnożymy (24 dni pracy w miesiącu).
+  const zl = n => Math.round(n).toLocaleString('pl-PL').replace(/\s/g, '\u00a0') + '\u00a0zł';
+  const $ = id => document.getElementById(id);
+  let ruszony = false;
+  function licz() {
+    const n = +$('kN').value, v = +$('kV').value, p = +$('kP').value / 100;
+    const wiz = n * 24 * p, strata = wiz * v, zwrot = Math.ceil(590 / v);
+    $('wN').textContent = n; $('wV').textContent = zl(v); $('wP').textContent = Math.round(p * 100) + '%';
+    $('strata').textContent = zl(strata);
+    $('wizyty').textContent = `To ok. ${Math.round(wiz)} ${Math.round(wiz) === 1 ? 'wizyta' : 'wizyt'} miesięcznie, które trafiają do innych salonów.`;
+    $('zwrot').textContent = `Zwraca się już po ${zwrot} ${zwrot === 1 ? 'złapanej wizycie' : 'złapanych wizytach'}.`;
+  }
+  ['kN', 'kV', 'kP'].forEach(id => $(id).addEventListener('input', () => { licz(); if (!ruszony && window.sledz) { ruszony = true; sledz('Kalkulator', { content_name: 'salony-oferta' }); } }));
+  licz();
+  const pasek = document.querySelector('.pasek-cta');
+  addEventListener('scroll', () => pasek.classList.toggle('on', scrollY > innerHeight * 0.9), { passive: true });
+  document.querySelectorAll('[data-podglad]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); AB24Popup.otworz(); }));
 </script>
 <script src="/sledzenie.js?v=1"></script>
 <script>sledz("ViewContent", { content_name: "salony-oferta", value: 1990, currency: "PLN" });</script>
 <script src="/demo/popup.js?v=4"></script>
-<script>AB24Popup.init({ strona: "salony-oferta", tytul: "Podgląd asystentki na Twoim cenniku", opis: "Zostaw e-mail. Przygotuję asystentkę na cenniku Twojego salonu, zadzwonisz i sprawdzisz. Bez zobowiązań.", firma: "Nazwa salonu lub link do Booksy", opoznienie: 60000, przewiniecie: 3.5 });</script>
-<script src="/czat-agent.js?v=4" defer></script>
+<script>AB24Popup.init({ strona: "salony-oferta", tytul: "Bezpłatny podgląd asystentki na Twoim cenniku", opis: "Zostaw kontakt. Przygotuję asystentkę na cenniku Twojego salonu, zadzwonisz i sprawdzisz. Bez zobowiązań.", firma: "Nazwa salonu lub link do Booksy / Instagrama", opoznienie: 75000, przewiniecie: 4 });</script>
 </body>
 </html>
