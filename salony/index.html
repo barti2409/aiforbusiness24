@@ -216,7 +216,7 @@ footer a { color: var(--ink) }
       $("podpis").textContent = "Łączę…"; $("zadzwon").hidden = true; $("pisz").hidden = true;
       var opcje = {
         agentId: AGENT,
-        dynamicVariables: { kanal: tekst ? "czat" : "telefon" },
+        dynamicVariables: { kanal: tekst ? "czat" : "telefon", tryb: /booksy/.test(location.search) ? "booksy" : "kalendarz" }, /* ?tryb=booksy → zgłoszenie zamiast zapisu (salon na Booksy) */
         onConnect: function () {
           aktywna = true; $("teraz").classList.add("aktywna"); if (window.sledz) sledz("Contact", { content_name: tekst ? "demo-czat" : "demo-glos" }); krok(tekst ? "💬" : "📞", tekst ? "Czat z klientką" : "Odbiera telefon", "kreci");
           start = Date.now(); zegar = setInterval(czas, 500); czas(); $("podpis").textContent = tekst ? "Napisz pytanie poniżej" : "Rozmowa trwa · mów normalnie";
