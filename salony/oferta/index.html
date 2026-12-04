@@ -190,6 +190,18 @@
     .ryzyko .em { font-size: 2rem; }
     .ryzyko p { font-size: .95rem; color: #14532D; }
 
+    .opinie-nag { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+    .opinie-nag .gw { color: #FBBC04; font-size: 1.3rem; letter-spacing: 2px; }
+    .opinie-nag b { font: 700 1.3rem 'Space Grotesk', sans-serif; }
+    .opinie-nag a { font-size: .88rem; color: var(--muted); }
+    .opinie { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .opinia { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+    .opinia .gw { color: #FBBC04; letter-spacing: 2px; }
+    .opinia p { font-size: .95rem; color: var(--ink, #0A0A0A); }
+    .opinia .kto { display: flex; align-items: center; gap: 10px; margin-top: auto; font-size: .88rem; }
+    .opinia .av { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; }
+    .opinia .kto small { display: block; color: var(--muted); font-size: .78rem; }
+    @media (max-width: 760px) { .opinie { grid-template-columns: 1fr; } }
     .pasek-cta { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 50; display: none; gap: 8px; }
     .pasek-cta a { flex: 1; text-align: center; padding: 14px; border-radius: 99px; font-weight: 700; font-size: .95rem; text-decoration: none; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
     .pasek-cta .a1 { background: #0A0A0A; color: #fff; }
@@ -288,6 +300,17 @@
           <div class="sluchawka">📞</div>
           <a href="/salony/" class="btn">Porozmawiaj z asystentką →</a>
         </div>
+      </div>
+    </section>
+
+    <section class="sekcja reveal" id="opinie">
+      <h2>Co mówią klienci AI for Business 24</h2>
+      <div class="opinie-nag"><span class="gw">★★★★★</span><b>5,0</b><span>opinie z naszego Profilu Firmy w Google</span><a href="https://www.google.com/search?q=AI+for+Business+24+opinie" target="_blank" rel="noopener">zobacz w Google ↗</a></div>
+      <div class="opinie">
+        <div class="opinia"><span class="gw">★★★★★</span><p>„Gorąco polecam! Używam już kilku narzędzi od AI for Business. <strong>AI Recepcjonistka</strong> i tworzenie karuzeli to moje ulubione! Zdecydowanie ułatwiły i przyspieszyły moją pracę.”</p><div class="kto"><span class="av" style="background:#5E5CE6">Ł</span><div><b>Łukasz K.</b><small>opinia w Google</small></div></div></div>
+        <div class="opinia"><span class="gw">★★★★★</span><p>„Narzędzia od AI for Business zdecydowanie ułatwiają i znacznie przyspieszają pracę. Coś, co wcześniej zajmowało kilka godzin, teraz zajmuje dosłownie kilka minut! Oszczędzam czas i pieniądze!”</p><div class="kto"><span class="av" style="background:#E64795">H</span><div><b>Hairmate Kolejowa 47</b><small>salon fryzjerski · opinia w Google</small></div></div></div>
+        <div class="opinia"><span class="gw">★★★★★</span><p>„Rewelacyjne rozwiązanie. System, w którym jest wszystko. Bardzo ułatwiło pracę w naszym biurze.”</p><div class="kto"><span class="av" style="background:#0F9D58">E</span><div><b>Em Ef</b><small>opinia w Google</small></div></div></div>
+        <div class="opinia"><span class="gw">★★★★★</span><p>„Polecam! Profesjonalna obsługa, indywidualne podejście, pełne zaangażowanie, a przede wszystkim rewelacyjne efekty. Wszystko na najwyższym poziomie!”</p><div class="kto"><span class="av" style="background:#A0522D">M</span><div><b>Monika K.</b><small>opinia w Google</small></div></div></div>
       </div>
     </section>
 
