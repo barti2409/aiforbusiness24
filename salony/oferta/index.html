@@ -83,9 +83,9 @@
       position: sticky; top: 90px; background: #0A0A0A; color: #fff; border-radius: 22px; padding: 28px 26px;
       box-shadow: 0 30px 70px -30px rgba(0,0,0,.5);
     }
-    .cena-v .opcje { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-bottom: 20px; border-radius: 999px; background: rgba(255,255,255,.08); }
-    .cena-v .opcje button { border: 0; border-radius: 999px; padding: 9px 6px; font: 600 .8rem/1.2 inherit; font-family: inherit; color: rgba(255,255,255,.7); background: transparent; cursor: pointer; transition: background .2s, color .2s; }
-    .cena-v .opcje button[aria-selected="true"] { background: #fff; color: #0A0A0A; }
+    .opcje { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-bottom: 20px; border-radius: 999px; background: rgba(255,255,255,.08); }
+    .opcje button { border: 0; border-radius: 999px; padding: 9px 6px; font: 600 .8rem/1.2 inherit; font-family: inherit; color: rgba(255,255,255,.7); background: transparent; cursor: pointer; transition: background .2s, color .2s; }
+    .opcje button[aria-selected="true"] { background: #fff; color: #0A0A0A; }
     .cena-v .et { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.6); }
     .cena-v .kw { font: 700 3.2rem/1 'Space Grotesk', sans-serif; margin: 12px 0 4px; }
     .cena-v .kw small { font-size: 1.1rem; font-weight: 600; }
@@ -284,10 +284,14 @@
           <label><span class="wiersz">Ile z tych osób umówiłoby się, gdyby ktoś odebrał? <span class="w" id="wP">30%</span></span><input type="range" id="kP" min="10" max="80" step="5" value="30"><small>Liczymy 24 dni pracy w miesiącu.</small></label>
         </div>
         <div class="wynik" aria-live="polite">
+          <div class="opcje" role="tablist" aria-label="Sposób płatności">
+            <button type="button" role="tab" aria-selected="true" data-opcja="a">Z wdrożeniem</button>
+            <button type="button" role="tab" aria-selected="false" data-opcja="b">Bez opłaty na start</button>
+          </div>
           <div class="et">Miesięcznie tracisz około</div>
           <div class="kw" id="strata">4 320 zł</div>
           <p id="wizyty">To ok. 22 wizyty, które trafiają do innych salonów.</p>
-          <div class="por">Asystentka kosztuje <b>590 zł miesięcznie</b>. <span id="zwrot">Zwraca się po 3 złapanych wizytach.</span></div>
+          <div class="por">Asystentka kosztuje <b id="cenaKalk">590 zł miesięcznie</b><span id="startKalk"> + 1 990 zł jednorazowo na start</span>. <span id="zwrot">Zwraca się po 3 złapanych wizytach.</span></div>
         </div>
       </div>
     </section>
@@ -440,9 +444,21 @@
   const zl = n => Math.round(n).toLocaleString('pl-PL').replace(/\s/g, '\u00a0') + '\u00a0zł';
   const $ = id => document.getElementById(id);
   let ruszony = false;
+  // Dwie opcje płatności: A = 590 zł/mies. + 1 990 zł wdrożenia, B = 847 zł/mies. bez wdrożenia (min. 6 mies.).
+  const CENY = { a: 590, b: 847 };
+  let opcja = 'a';
+  function ustawOpcje(o) {
+    opcja = o;
+    document.querySelectorAll('.opcje button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.opcja === o)));
+    document.querySelectorAll('.cena-v .opcja').forEach(pn => { pn.hidden = pn.dataset.panel !== o; });
+    $('cenaKalk').textContent = CENY[o] + '\u00a0zł miesięcznie';
+    $('startKalk').textContent = o === 'a' ? ' + 1\u00a0990\u00a0zł jednorazowo na start' : ', bez opłaty na start (umowa min. 6 miesięcy)';
+    licz();
+  }
+  document.querySelectorAll('.opcje button').forEach(b => b.addEventListener('click', () => ustawOpcje(b.dataset.opcja)));
   function licz() {
     const n = +$('kN').value, v = +$('kV').value, p = +$('kP').value / 100;
-    const wiz = n * 24 * p, strata = wiz * v, zwrot = Math.ceil(590 / v);
+    const wiz = n * 24 * p, strata = wiz * v, zwrot = Math.ceil(CENY[opcja] / v);
     $('wN').textContent = n; $('wV').textContent = zl(v); $('wP').textContent = Math.round(p * 100) + '%';
     $('strata').textContent = zl(strata);
     $('wizyty').textContent = `To ok. ${Math.round(wiz)} ${Math.round(wiz) === 1 ? 'wizyta' : 'wizyt'} miesięcznie, które trafiają do innych salonów.`;
@@ -458,14 +474,5 @@
 <script>sledz("ViewContent", { content_name: "salony-oferta", value: 1990, currency: "PLN" });</script>
 <script src="/demo/popup.js?v=4"></script>
 <script>AB24Popup.init({ strona: "salony-oferta", tytul: "Bezpłatny podgląd asystentki na Twoim cenniku", opis: "Zostaw kontakt. Przygotuję asystentkę na cenniku Twojego salonu, zadzwonisz i sprawdzisz. Bez zobowiązań.", firma: "Nazwa salonu lub link do Booksy / Instagrama", opoznienie: 75000, przewiniecie: 4 });</script>
-<script>
-  // Przełącznik sposobu płatności w karcie ceny
-  document.querySelectorAll('.cena-v .opcje button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      document.querySelectorAll('.cena-v .opcje button').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
-      document.querySelectorAll('.cena-v .opcja').forEach(function (p) { p.hidden = p.dataset.panel !== b.dataset.opcja; });
-    });
-  });
-</script>
 </body>
 </html>
