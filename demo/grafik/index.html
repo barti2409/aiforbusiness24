@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grafik zespołu w aplikacji, demo | aiforbusiness24</title>
+<meta name="description" content="Każdy pracownik widzi swój grafik w telefonie, zmianę zgłasza w dwa kliknięcia, a Ty tylko akceptujesz. Demo AI for Business 24.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Grafik zespołu w aplikacji, demo">
+<meta property="og:description" content="Zmiana w dwa kliknięcia, Ty tylko akceptujesz, wszyscy dostają powiadomienie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Demo grafiku zespołu (07.12.2026), do rolki 09 „Grafik zespołu w aplikacji” (CTA GRAFIK).
+   Symulacja w przeglądarce: panel właściciela z grafikiem tygodnia i prośbami o zmianę + telefon pracownika
+   (zmiana w dwa kliknięcia) + oś zdarzeń. Zespół i godziny wymyślone. Bez API i kosztów. #graj = autoodtwarzanie. */
+
+:root { --tlo: #f5f5f7; --karta: #fff; --ink: #1d1d1f; --szary: #86868b; --linia: #e8e8ed; --nieb: #0a84ff; --fiolet: #bf5af2; --ok: #30a46c; --ostrz: #ff9f0a; --czer: #ff3b30; --noc: #111114; --grad: linear-gradient(100deg, #0a84ff, #5e5ce6 40%, #bf5af2 75%, #ff375f) }
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; background: var(--tlo); color: var(--ink); font: 15px/1.45 Inter, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased }
+.wrap { max-width: 1220px; margin: 0 auto; padding: 24px 16px 40px }
+button { font: inherit; cursor: pointer }
+.mono { font-family: "JetBrains Mono", monospace }
+
+.top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
+.logo { width: 44px; height: 44px; border-radius: 13px; background: var(--noc); color: #fff; display: grid; place-items: center; font: 800 20px Inter, sans-serif; letter-spacing: -.04em; box-shadow: 0 8px 24px rgba(10,132,255,.35), 0 0 0 1px rgba(191,90,242,.35) }
+.tytul b { display: block; font-size: 20px; letter-spacing: -.02em }
+.tytul small { color: var(--szary); font-size: 13px }
+.demo { margin-left: auto; font-size: 12px; font-weight: 700; color: #6e3bd1; background: #f1e9ff; padding: 6px 12px; border-radius: 99px }
+
+.kpi { margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px }
+.kpi div { background: var(--karta); border-radius: 20px; padding: 14px 16px; box-shadow: 0 1px 0 var(--linia) }
+.kpi span { color: var(--szary); font-size: 12px; font-weight: 600 }
+.kpi b { display: block; font: 700 24px/1.25 "JetBrains Mono", monospace; letter-spacing: -.03em; margin-top: 2px; transition: color .3s }
+.kpi .zle b { color: var(--czer) } .kpi .dobrze b { color: var(--ok) }
+@media (max-width: 640px) { .kpi { grid-template-columns: 1fr 1fr } .kpi div:last-child { grid-column: 1 / -1 } .kpi b { font-size: 19px } }
+
+.uklad { margin-top: 14px; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr) 380px; align-items: start }
+@media (max-width: 960px) { .uklad { grid-template-columns: 1fr } }
+.lewa, .prawa { display: flex; flex-direction: column; gap: 14px; min-width: 0 }
+.karta { background: var(--karta); border-radius: 24px; padding: 18px; box-shadow: 0 1px 0 var(--linia), 0 18px 40px rgba(0,0,0,.04) }
+.karta h3 { margin: 0 0 2px; font-size: 18px; letter-spacing: -.01em }
+.karta .pod { color: var(--szary); font-size: 13px; margin-bottom: 14px }
+
+/* formularz */
+.pola { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px }
+@media (max-width: 640px) { .pola { grid-template-columns: 1fr } }
+.pole label { display: block; font-size: 12px; font-weight: 700; color: var(--szary); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px }
+.pole input[type=text], .pole select { width: 100%; border: 1px solid var(--linia); border-radius: 12px; padding: 11px 12px; font: inherit; background: #fafafa; min-width: 0 }
+.segm { display: flex; background: #f0f0f3; border-radius: 12px; padding: 3px; gap: 3px }
+.segm button { flex: 1; border: 0; background: none; border-radius: 9px; padding: 8px 4px; font-weight: 700; font-size: 13px; color: #515154 }
+.segm button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,.12) }
+.suwak { display: flex; align-items: center; gap: 12px }
+.suwak input { flex: 1; accent-color: #5e5ce6 }
+.suwak b { font: 700 18px "JetBrains Mono", monospace; min-width: 74px; text-align: right }
+.opcje { display: flex; flex-wrap: wrap; gap: 8px }
+.opcje label { display: flex; align-items: center; gap: 6px; background: #f5f5f7; padding: 7px 12px; border-radius: 99px; font-size: 13px; font-weight: 600; cursor: pointer; text-transform: none; letter-spacing: 0; color: var(--ink); margin: 0 }
+.akcje { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; align-items: center }
+.btn { border: 0; border-radius: 99px; padding: 12px 18px; font-weight: 700; font-size: 14px; background: #eef0f4; color: var(--ink); transition: transform .12s, opacity .2s }
+.btn:hover { transform: translateY(-1px) }
+.btn:disabled { opacity: .45; cursor: default; transform: none }
+.btn.glowny { background: var(--noc); color: #fff }
+.btn.gra { background: var(--grad); color: #fff }
+.btn.ok { background: var(--ok); color: #fff }
+.akcje small { color: var(--szary); font-size: 12px }
+
+/* oferta */
+.oferta { position: relative; overflow: hidden }
+.of-g { display: flex; align-items: flex-start; gap: 12px }
+.of-g .ik { width: 44px; height: 44px; border-radius: 12px; background: #f2f2f6; display: grid; place-items: center; font-size: 22px; flex: none }
+.of-g b { display: block; font-size: 18px; letter-spacing: -.01em }
+.of-g span { color: var(--szary); font-size: 13px }
+.of-nr { margin-left: auto; text-align: right; font-size: 12px; color: var(--szary) }
+.poz { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 14px; background: #f7f7f9; margin-top: 8px; animation: wej .35s ease both }
+.poz .v { width: 22px; height: 22px; border-radius: 22px; background: var(--ok); color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 800; flex: none }
+.poz .t { flex: 1; font-weight: 600; font-size: 14px; min-width: 0 }
+.poz .t small { display: block; color: var(--szary); font-weight: 500; font-size: 12px }
+.poz .k { font: 700 13.5px "JetBrains Mono", monospace; white-space: nowrap; color: #444 }
+.szkic { height: 46px; border-radius: 14px; background: linear-gradient(90deg, #f3f3f6 0%, #ebebf0 50%, #f3f3f6 100%); background-size: 200% 100%; margin-top: 8px; animation: blysk 1.1s linear infinite }
+@keyframes blysk { to { background-position: -200% 0 } }
+.suma { margin-top: 14px; padding: 16px 18px; border-radius: 18px; background: var(--noc); color: #fff; display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
+.suma span { color: #a1a1a6; font-size: 12px; font-weight: 600; display: block }
+.suma b { font: 700 28px "JetBrains Mono", monospace; letter-spacing: -.03em }
+.suma i { margin-left: auto; width: 6px; height: 54px; border-radius: 6px; background: var(--grad) }
+.uwagi { margin-top: 10px; color: var(--szary); font-size: 12px; line-height: 1.5 }
+.pusto { color: var(--szary); text-align: center; padding: 34px 12px; font-size: 14px }
+.pusto b { display: block; font-size: 34px; margin-bottom: 6px }
+.znacznik { position: absolute; top: 16px; right: 16px; font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 99px; background: #e3f6ec; color: var(--ok); animation: wej .3s ease }
+@media (max-width: 640px) { .poz { flex-wrap: wrap } .poz .k { width: 100%; padding-left: 32px } .suma b { font-size: 22px } .znacznik { position: static; display: inline-block; margin-bottom: 10px } .of-nr { display: none } }
+.oferta.skladam { box-shadow: 0 0 0 3px #5e5ce6, 0 18px 40px rgba(0,0,0,.04) }
+
+/* teraz + telefon */
+.teraz { background: var(--noc); color: #fff; border-radius: 24px; padding: 16px 18px; min-height: 92px }
+.teraz .g { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 800; letter-spacing: .06em; color: #a1a1a6 }
+.teraz .g i { width: 8px; height: 8px; border-radius: 8px; background: #48484a }
+.teraz.aktywny .g i { background: #30d158; box-shadow: 0 0 0 4px rgba(48,209,88,.2); animation: miga 1s infinite }
+@keyframes miga { 50% { opacity: .35 } }
+.teraz p { margin: 8px 0 0; font-size: 15px; line-height: 1.4 }
+.tel { background: #000; border-radius: 40px; padding: 10px; box-shadow: 0 24px 60px rgba(0,0,0,.2), inset 0 0 0 2px #2c2c2e }
+.ekran { position: relative; background: #f2f2f7; border-radius: 32px; height: 470px; overflow: hidden; display: flex; flex-direction: column }
+.wysp { width: 96px; height: 26px; border-radius: 20px; background: #000; margin: 8px auto 0; flex: none }
+.czat-g { text-align: center; padding: 8px 0 10px; border-bottom: 1px solid #e0e0e5; background: #f9f9fb; flex: none }
+.czat-g .av { width: 38px; height: 38px; border-radius: 38px; margin: 0 auto 2px; background: linear-gradient(135deg, var(--nieb), var(--fiolet)); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 14px }
+.czat-g b { font-size: 13px } .czat-g span { display: block; font-size: 11px; color: var(--szary) }
+.czat { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px }
+.dym { max-width: 90%; padding: 9px 12px; border-radius: 18px; font-size: 13.5px; line-height: 1.38; background: #e5e5ea; align-self: flex-start; border-bottom-left-radius: 6px; animation: wej .3s ease }
+.dym small { display: block; color: var(--szary); font-size: 10.5px; margin-top: 4px }
+.dym.ja { align-self: flex-end; background: #34c759; color: #fff; border-bottom-left-radius: 18px; border-bottom-right-radius: 6px }
+.dym.ja small { color: rgba(255,255,255,.75) }
+.mini { margin-top: 8px; background: #fff; border-radius: 14px; padding: 10px 12px; font-size: 12.5px }
+.mini b { display: block; font-size: 13.5px }
+.mini .w { font: 700 17px "JetBrains Mono", monospace; letter-spacing: -.02em; margin: 4px 0 8px }
+.mini .bb { display: flex; gap: 6px }
+.mini button { flex: 1; border: 0; border-radius: 10px; padding: 8px 6px; font-weight: 700; font-size: 12px }
+.mini .tak { background: var(--ok); color: #fff } .mini .ogl { background: #e6f1ff; color: var(--nieb) }
+.mini button:disabled { opacity: .5; cursor: default }
+.pusty { margin: auto; color: var(--szary); font-size: 13px; text-align: center; padding: 0 20px }
+.powiad { position: absolute; left: 10px; right: 10px; top: 40px; background: rgba(255,255,255,.97); border-radius: 18px; padding: 10px 12px; box-shadow: 0 10px 30px rgba(0,0,0,.18); display: flex; gap: 10px; align-items: center; font-size: 12.5px; animation: zgory .4s cubic-bezier(.2,1.3,.4,1) }
+.powiad .lg { width: 34px; height: 34px; border-radius: 9px; background: var(--noc); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 14px; flex: none }
+.powiad b { display: block; font-size: 13px }
+@keyframes zgory { from { transform: translateY(-80px); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes wej { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+.podtel { text-align: center; color: var(--szary); font-size: 12px; margin-top: 8px }
+
+/* oś */
+.os { position: relative; padding-left: 22px; max-height: 300px; overflow-y: auto }
+.os::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--nieb), var(--fiolet)); opacity: .35 }
+.zd { position: relative; padding: 0 0 12px; animation: wej .3s ease }
+.zd::before { content: ""; position: absolute; left: -20px; top: 4px; width: 12px; height: 12px; border-radius: 12px; background: #fff; border: 3px solid var(--nieb) }
+.zd.ok::before { border-color: var(--ok) } .zd.fiol::before { border-color: var(--fiolet) } .zd.pom::before { border-color: var(--ostrz) }
+.zd .d { font-size: 11px; font-weight: 700; color: var(--szary); font-family: "JetBrains Mono", monospace }
+.zd .t { font-size: 13.5px }
+
+.cta { margin-top: 18px; background: linear-gradient(100deg, #0a84ff14, #bf5af214); border: 1px solid #e2d9fb; border-radius: 22px; padding: 18px 20px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap }
+.cta p { margin: 0; flex: 1; min-width: 240px }
+.cta a { text-decoration: none }
+.stopka { margin-top: 18px; text-align: center; color: var(--szary); font-size: 12px }
+.stopka a { color: var(--nieb) }
+
+/* grafik tygodnia */
+.siatka { overflow-x: auto; margin: 0 -4px; padding: 0 4px }
+.tab { width: 100%; border-collapse: separate; border-spacing: 5px; min-width: 560px }
+.tab th { font-size: 12px; font-weight: 700; color: var(--szary); text-align: center; padding: 2px 0 }
+.tab th small { display: block; font: 600 11px "JetBrains Mono", monospace; color: #b0b0b5 }
+.tab th.brak { color: var(--czer) }
+.tab th .bb { display: inline-block; margin-top: 3px; font-size: 10px; font-weight: 800; background: #ffe5e3; color: var(--czer); padding: 2px 7px; border-radius: 99px }
+.tab td.os-n { font-weight: 700; font-size: 14px; white-space: nowrap; padding-right: 4px }
+.tab td.os-n .av { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 28px; font-size: 12px; font-weight: 800; margin-right: 8px; vertical-align: middle }
+.zm { border-radius: 12px; padding: 9px 4px; text-align: center; font: 700 13px "JetBrains Mono", monospace; transition: background .3s, box-shadow .3s }
+.zm.R { background: #e6f1ff; color: #0a64c8 }
+.zm.P { background: #f1e9ff; color: #6e3bd1 }
+.zm.W { background: #f5f5f7; color: #b0b0b5; font-family: Inter, sans-serif; font-weight: 600 }
+.zm.nowa { box-shadow: 0 0 0 3px var(--ok); animation: wej .35s ease }
+.zm.czeka { box-shadow: 0 0 0 3px var(--ostrz) }
+.legenda { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; font-size: 12px; color: var(--szary) }
+.legenda i { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 6px; vertical-align: -2px }
+
+/* prośby */
+.prosba { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: #fff8eb; border: 1px solid #ffe2b3; margin-top: 8px; animation: wej .35s ease; flex-wrap: wrap }
+.prosba.ok { background: #ecfdf3; border-color: #bbf0d0 }
+.prosba.nie { background: #f7f7f9; border-color: var(--linia); opacity: .7 }
+.prosba .t { flex: 1; min-width: 180px; font-size: 14px }
+.prosba .t b { display: block }
+.prosba .t small { color: var(--szary) }
+.prosba .ostrz { display: block; color: var(--czer); font-size: 12px; font-weight: 700; margin-top: 2px }
+.prosba .bb { display: flex; gap: 6px }
+.prosba button { border: 0; border-radius: 99px; padding: 8px 14px; font-weight: 700; font-size: 13px }
+.prosba .tak { background: var(--ok); color: #fff } .prosba .odrz { background: #eef0f4; color: var(--ink) }
+.prosba .st { font-weight: 800; font-size: 12.5px }
+
+/* wybór pracownika nad telefonem */
+.kto { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap }
+.kto button { border: 0; border-radius: 99px; padding: 7px 12px 7px 7px; font-weight: 700; font-size: 13px; background: #fff; box-shadow: 0 1px 0 var(--linia); display: flex; align-items: center; gap: 7px; position: relative }
+.kto button.on { background: var(--noc); color: #fff }
+.kto button .av { width: 24px; height: 24px; border-radius: 24px; display: grid; place-items: center; font-size: 11px; font-weight: 800 }
+.kto button .kr { position: absolute; top: -3px; right: -3px; width: 12px; height: 12px; border-radius: 12px; background: var(--czer); border: 2px solid var(--tlo) }
+
+/* ekran pracownika */
+.app-g { display: flex; align-items: center; gap: 10px; padding: 8px 14px 10px; border-bottom: 1px solid #e0e0e5; background: #f9f9fb; flex: none }
+.app-g .av { width: 36px; height: 36px; border-radius: 36px; display: grid; place-items: center; font-weight: 800; font-size: 14px }
+.app-g b { display: block; font-size: 14px } .app-g span { font-size: 11px; color: var(--szary) }
+.dni { flex: 1; overflow-y: auto; padding: 10px 12px; display: flex; flex-direction: column; gap: 7px }
+.dzien { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 14px; padding: 9px 12px; border: 0; text-align: left; width: 100%; font: inherit; color: inherit; cursor: pointer; transition: transform .12s }
+.dzien:hover { transform: translateY(-1px) }
+.dzien .dd { width: 44px } .dzien .dd b { display: block; font-size: 13.5px } .dzien .dd small { font: 600 10.5px "JetBrains Mono", monospace; color: var(--szary) }
+.dzien .h { flex: 1; font: 700 14px "JetBrains Mono", monospace }
+.dzien .h.W { color: #b0b0b5; font-family: Inter, sans-serif; font-weight: 600 }
+.dzien .st { font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 99px }
+.dzien .st.czeka { background: #fff3dc; color: #b26a00 } .dzien .st.ok { background: #e3f6ec; color: var(--ok) }
+.dzien.wybr { box-shadow: 0 0 0 2px #5e5ce6 }
+.arkusz { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 22px 22px 0 0; padding: 12px 14px 16px; box-shadow: 0 -10px 30px rgba(0,0,0,.15); animation: zdolu .28s ease }
+@keyframes zdolu { from { transform: translateY(100%) } to { transform: none } }
+.arkusz .uch { width: 36px; height: 4px; border-radius: 4px; background: #d1d1d6; margin: 0 auto 10px }
+.arkusz b { font-size: 14px } .arkusz small { display: block; color: var(--szary); font-size: 11.5px; margin-bottom: 8px }
+.arkusz button { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: #f5f5f7; border-radius: 12px; padding: 10px 12px; margin-top: 6px; font: inherit; font-size: 13px; font-weight: 600; text-align: left; cursor: pointer }
+.arkusz button:hover { background: #ececf1 }
+.arkusz button .av { width: 26px; height: 26px; border-radius: 26px; display: grid; place-items: center; font-size: 11px; font-weight: 800; flex: none }
+.arkusz .anul { justify-content: center; background: none; color: var(--nieb); font-weight: 700 }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo">ai</div>
+    <div class="tytul"><b>Grafik zespołu w aplikacji</b><small>Przykładowa kawiarnia z wymyślonym zespołem · tydzień 8–13 grudnia</small></div>
+    <span class="demo">DEMO · aiforbusiness24</span>
+  </header>
+
+  <section class="kpi" aria-label="Porównanie">
+    <div class="zle"><span>Zwykle: telefony „kiedy mam zmianę?”</span><b>14 / tydz.</b></div>
+    <div class="dobrze"><span>Z aplikacją</span><b id="kpiTel">0 telefonów</b></div>
+    <div id="kpiBrakiBox"><span>Braki obsady w tym tygodniu</span><b id="kpiBraki">—</b></div>
+  </section>
+
+  <div class="uklad">
+    <div class="lewa">
+      <section class="karta">
+        <h3>Panel właściciela · grafik tygodnia</h3>
+        <div class="pod">Na każdej zmianie potrzebna jest co najmniej 1 osoba rano i 1 po południu. System od razu pokazuje braki.</div>
+        <div class="siatka"><table class="tab" id="tab"></table></div>
+        <div class="legenda"><span><i style="background:#e6f1ff"></i>rano 8–16</span><span><i style="background:#f1e9ff"></i>popołudnie 12–20</span><span><i style="background:#f5f5f7"></i>wolne</span></div>
+        <div class="akcje">
+          <button class="btn gra" id="uzupelnij">⚡ Uzupełnij braki</button>
+          <button class="btn glowny" id="opublikuj">Opublikuj grafik →</button>
+          <button class="btn" id="graj">▶ Pokaż przykład</button>
+          <button class="btn" id="reset">↺ Od nowa</button>
+        </div>
+      </section>
+
+      <section class="karta">
+        <h3>Prośby o zmianę</h3>
+        <div class="pod">Pracownik zgłasza zmianę w telefonie, a Ty tylko akceptujesz. Zamiana od razu trafia do grafiku.</div>
+        <div id="prosby"><div class="pusto" id="prosbyPusto"><b>📥</b>Tu wpadną prośby. Wybierz pracownika i kliknij dzień w jego telefonie.</div></div>
+      </section>
+    </div>
+
+    <aside class="prawa">
+      <div class="teraz" id="teraz"><div class="g"><i></i>SYSTEM TERAZ</div><p id="terazTxt">Grafik jest w szkicu. Uzupełnij brak w poniedziałek i opublikuj go zespołowi.</p></div>
+      <div>
+        <div class="kto" id="kto"></div>
+        <div class="tel"><div class="ekran" id="ekran">
+          <div class="wysp"></div>
+          <div class="app-g" id="appG"></div>
+          <div class="dni" id="dni"></div>
+        </div></div>
+        <div class="podtel">Telefon pracownika · kliknij dzień, żeby zgłosić zmianę</div>
+      </div>
+      <section class="karta">
+        <h3>Co się dzieje</h3>
+        <div class="pod">Każda zmiana, zgłoszenie i powiadomienie w jednym miejscu.</div>
+        <div class="os" id="os"></div>
+      </section>
+    </aside>
+  </div>
+
+  <section class="cta">
+    <p><b>Chcesz to u siebie?</b> Przenosimy Twój grafik z Excela, ustawiamy zasady obsady i zespół dostaje aplikację na telefon. Zmiany i zamiany przestają iść przez WhatsAppa i telefony.</p>
+    <a class="btn gra" href="https://www.aiforbusiness24.com/#quiz">Bezpłatna konsultacja →</a>
+  </section>
+  <p class="stopka">Demo z wymyślonym zespołem · <a href="https://www.aiforbusiness24.com/">AI for Business 24</a></p>
+</div>
+
+<script>
+(() => {
+  const DNI = [["Pon", "8.12"], ["Wt", "9.12"], ["Śr", "10.12"], ["Czw", "11.12"], ["Pt", "12.12"], ["Sob", "13.12"]];
+  const OSOBY = [
+    { id: "A", imie: "Ania", narz: "Anią", rola: "barista", kol: ["#e6f1ff", "#0a64c8"] },
+    { id: "M", imie: "Marek", narz: "Markiem", rola: "barista", kol: ["#ffe9ee", "#d0244e"] },
+    { id: "O", imie: "Ola", narz: "Olą", rola: "kelnerka", kol: ["#e3f6ec", "#1d7a4c"] },
+    { id: "P", imie: "Piotr", narz: "Piotrem", rola: "kelner", kol: ["#fff3dc", "#b26a00"] },
+  ];
+  const START = { A: "RRWPRW", M: "WPPWPR", O: "WWRRWP", P: "RWPRPW" };
+  const H = { R: "8:00–16:00", P: "12:00–20:00", W: "wolne" };
+  const HK = { R: "8–16", P: "12–20", W: "wolne" };
+  let g, opublikowany, prosby, wybrany, powiad, nowe, czeka, nrProsby, arkusz, telefony;
+  const $ = (id) => document.getElementById(id);
+  const os = (o) => OSOBY.find((x) => x.id === o);
+  const av = (o, r = 28) => { const p = os(o); return `<span class="av" style="width:${r}px;height:${r}px;border-radius:${r}px;background:${p.kol[0]};color:${p.kol[1]}">${o}</span>`; };
+  const godz = () => { const d = new Date(); return d.toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit" }); };
+
+  function reset() {
+    g = {}; for (const k in START) g[k] = START[k].split("");
+    opublikowany = false; prosby = []; wybrany = "A"; powiad = {}; nowe = new Set(); czeka = new Set(); nrProsby = 0; arkusz = null; telefony = 0;
+    $("os").innerHTML = ""; zdarzenie("Grafik na 8–13 grudnia w szkicu. Wykryto brak obsady.", "pom");
+    teraz("Grafik jest w szkicu. Uzupełnij brak w poniedziałek i opublikuj go zespołowi.", false);
+    rysuj();
+  }
+  const braki = () => DNI.map((_, d) => {
+    const z = OSOBY.map((o) => g[o.id][d]);
+    const b = []; if (!z.includes("R")) b.push("rano"); if (!z.includes("P")) b.push("popołudnie");
+    return b;
+  });
+  function teraz(t, akt = true) { $("terazTxt").textContent = t; $("teraz").classList.toggle("aktywny", akt); }
+  function zdarzenie(t, k = "") { const e = document.createElement("div"); e.className = "zd " + k; e.innerHTML = `<div class="d">${godz()}</div><div class="t">${t}</div>`; $("os").prepend(e); }
+
+  function rysuj() {
+    const br = braki();
+    let h = "<tr><th></th>" + DNI.map((d, i) => `<th class="${br[i].length ? "brak" : ""}">${d[0]}<small>${d[1]}</small>${br[i].length ? `<span class="bb">brak: ${br[i].join(", ")}</span>` : ""}</th>`).join("") + "</tr>";
+    for (const o of OSOBY) h += `<tr><td class="os-n">${av(o.id)}${o.imie}</td>` + g[o.id].map((z, d) => `<td><div class="zm ${z} ${nowe.has(o.id + d) ? "nowa" : ""} ${czeka.has(o.id + d) ? "czeka" : ""}">${HK[z]}</div></td>`).join("") + "</tr>";
+    $("tab").innerHTML = h;
+    const ile = br.filter((x) => x.length).length;
+    $("kpiBraki").textContent = ile ? `${ile} ${ile === 1 ? "dzień" : "dni"}` : "0 ✓";
+    $("kpiBrakiBox").className = ile ? "zle" : "dobrze";
+    $("uzupelnij").disabled = !ile;
+    $("opublikuj").disabled = opublikowany && !nowe.size;
+    $("opublikuj").textContent = opublikowany ? "✓ Opublikowany" : "Opublikuj grafik →";
+    $("kpiTel").textContent = `${telefony} telefonów`;
+    rysujProsby(); rysujKto(); rysujTel();
+  }
+  function rysujProsby() {
+    $("prosbyPusto").hidden = prosby.length > 0;
+    $("prosby").querySelectorAll(".prosba").forEach((e) => e.remove());
+    for (const p of prosby.slice().reverse()) {
+      const e = document.createElement("div");
+      e.className = "prosba " + (p.st === "ok" ? "ok" : p.st === "nie" ? "nie" : "");
+      const ost = p.st === "czeka" && p.ostrz ? `<span class="ostrz">⚠ ${p.ostrz}</span>` : "";
+      e.innerHTML = `${av(p.kto, 36)}<div class="t"><b>${os(p.kto).imie}: ${p.opis}</b><small>${DNI[p.d][0]} ${DNI[p.d][1]} · zgłoszone w aplikacji</small>${ost}</div>` +
+        (p.st === "czeka" ? `<div class="bb"><button class="tak">✓ Akceptuj</button><button class="odrz">Odrzuć</button></div>` : `<span class="st" style="color:${p.st === "ok" ? "var(--ok)" : "var(--szary)"}">${p.st === "ok" ? "✓ zaakceptowana" : "odrzucona"}</span>`);
+      if (p.st === "czeka") { e.querySelector(".tak").onclick = () => akceptuj(p); e.querySelector(".odrz").onclick = () => odrzuc(p); }
+      $("prosby").appendChild(e);
+    }
+  }
+  function rysujKto() {
+    $("kto").innerHTML = OSOBY.map((o) => `<button data-o="${o.id}" class="${o.id === wybrany ? "on" : ""}">${av(o.id, 24)}${o.imie}${powiad[o.id] && o.id !== wybrany ? '<span class="kr"></span>' : ""}</button>`).join("");
+    $("kto").querySelectorAll("button").forEach((b) => b.onclick = () => { wybrany = b.dataset.o; arkusz = null; rysujKto(); rysujTel(); });
+  }
+  function rysujTel() {
+    const o = os(wybrany);
+    $("appG").innerHTML = `${av(o.id, 36)}<div><b>Cześć, ${o.imie} 👋</b><span>Twój grafik · 8–13 grudnia</span></div>`;
+    const e = $("ekran"); e.querySelectorAll(".powiad,.arkusz").forEach((x) => x.remove());
+    if (!opublikowany) { $("dni").innerHTML = `<div class="pusty">Grafik na ten tydzień jeszcze nie jest opublikowany. Pojawi się tutaj z powiadomieniem.</div>`; }
+    else {
+      $("dni").innerHTML = g[wybrany].map((z, d) => {
+        const k = wybrany + d; const st = czeka.has(k) ? `<span class="st czeka">czeka</span>` : nowe.has(k) ? `<span class="st ok">zmieniona</span>` : "";
+        return `<button class="dzien ${arkusz && arkusz.d === d ? "wybr" : ""}" data-d="${d}"><div class="dd"><b>${DNI[d][0]}</b><small>${DNI[d][1]}</small></div><div class="h ${z}">${H[z]}</div>${st}</button>`;
+      }).join("");
+      $("dni").querySelectorAll(".dzien").forEach((b) => b.onclick = () => otworzArkusz(+b.dataset.d));
+    }
+    if (arkusz) rysujArkusz();
+    if (powiad[wybrany]) {
+      const p = powiad[wybrany]; delete powiad[wybrany];
+      const n = document.createElement("div"); n.className = "powiad";
+      n.innerHTML = `<div class="lg">ai</div><div><b>${p.t}</b>${p.o}</div>`;
+      e.appendChild(n); setTimeout(() => n.remove(), 4200);
+      setTimeout(rysujKto, 50);
+    }
+  }
+  function otworzArkusz(d) {
+    if (czeka.has(wybrany + d)) { teraz(`Ta zmiana czeka już na akceptację właściciela.`); return; }
+    arkusz = { d }; rysujTel();
+  }
+  function opcje(d) {
+    const moja = g[wybrany][d], o = [];
+    for (const x of OSOBY) if (x.id !== wybrany && g[x.id][d] !== moja && g[x.id][d] !== "W" && moja !== "W") o.push({ typ: "zamiana", z: x.id, txt: `Zamień się z ${x.narz} (${H[g[x.id][d]]})` });
+    if (moja !== "W") o.push({ typ: "wolne", txt: "Poproś o wolne" });
+    else o.push({ typ: "chce", z: "R", txt: "Mogę przyjść rano (8:00–16:00)" }, { typ: "chce", z: "P", txt: "Mogę przyjść po południu (12:00–20:00)" });
+    return o;
+  }
+  function rysujArkusz() {
+    const d = arkusz.d, a = document.createElement("div"); a.className = "arkusz";
+    a.innerHTML = `<div class="uch"></div><b>${DNI[d][0]} ${DNI[d][1]} · ${H[g[wybrany][d]]}</b><small>Co chcesz zmienić? Prośba trafi do właściciela.</small>` +
+      opcje(d).map((x, i) => `<button data-i="${i}">${x.z && x.typ === "zamiana" ? av(x.z, 26) : '<span class="av" style="width:26px;height:26px;background:#f1e9ff">🗓️</span>'}${x.txt}</button>`).join("") + `<button class="anul">Anuluj</button>`;
+    a.querySelectorAll("button[data-i]").forEach((b) => b.onclick = () => zglos(d, opcje(d)[+b.dataset.i]));
+    a.querySelector(".anul").onclick = () => { arkusz = null; rysujTel(); };
+    $("ekran").appendChild(a);
+  }
+  function symuluj(d, x) {
+    const k = {}; for (const o of OSOBY) k[o.id] = g[o.id].slice();
+    if (x.typ === "zamiana") { const t = k[wybrany][d]; k[wybrany][d] = k[x.z][d]; k[x.z][d] = t; }
+    else if (x.typ === "wolne") k[wybrany][d] = "W"; else k[wybrany][d] = x.z;
+    const z = OSOBY.map((o) => k[o.id][d]); const b = [];
+    if (!z.includes("R")) b.push("rano"); if (!z.includes("P")) b.push("popołudnie");
+    return b;
+  }
+  function zglos(d, x) {
+    const kto = wybrany, b = symuluj(d, x);
+    const opis = x.typ === "zamiana" ? `zamiana ${DNI[d][0]} z ${os(x.z).narz}` : x.typ === "wolne" ? `wolne w ${DNI[d][0]}` : `dodatkowa zmiana ${HK[x.z]} w ${DNI[d][0]}`;
+    const p = { nr: ++nrProsby, kto, d, x, opis, st: "czeka", ostrz: b.length ? `po akceptacji brak obsady: ${b.join(", ")}` : "" };
+    prosby.push(p); czeka.add(kto + d); if (x.typ === "zamiana") czeka.add(x.z + d);
+    arkusz = null;
+    zdarzenie(`${os(kto).imie} zgłasza w aplikacji: ${opis} (2 kliknięcia).`, "fiol");
+    teraz(`Nowa prośba od: ${os(kto).imie}. Wystarczy kliknąć „Akceptuj” w panelu.`);
+    rysuj();
+    const e = document.createElement("div"); e.className = "powiad";
+    e.innerHTML = `<div class="lg">ai</div><div><b>Wysłano do akceptacji ✓</b>Dostaniesz powiadomienie, gdy szef zdecyduje.</div>`;
+    $("ekran").appendChild(e); setTimeout(() => e.remove(), 3200);
+    return p;
+  }
+  function akceptuj(p) {
+    const d = p.d, x = p.x;
+    if (x.typ === "zamiana") { const t = g[p.kto][d]; g[p.kto][d] = g[x.z][d]; g[x.z][d] = t; nowe.add(x.z + d); }
+    else if (x.typ === "wolne") g[p.kto][d] = "W"; else g[p.kto][d] = x.z;
+    nowe.add(p.kto + d); czeka.delete(p.kto + d); if (x.z) czeka.delete(x.z + d); p.st = "ok";
+    powiad[p.kto] = { t: "Zmiana zaakceptowana ✓", o: `${DNI[d][0]} ${DNI[d][1]}: ${H[g[p.kto][d]]}` };
+    if (x.typ === "zamiana") powiad[x.z] = { t: "Grafik zaktualizowany 🔔", o: `${DNI[d][0]} ${DNI[d][1]}: teraz ${H[g[x.z][d]]} (zamiana z ${os(p.kto).narz})` };
+    zdarzenie(`Zaakceptowano: ${p.opis}. Grafik zaktualizowany, ${x.typ === "zamiana" ? "obie osoby dostały" : "pracownik dostał"} powiadomienie.`, "ok");
+    const b = braki()[d];
+    teraz(b.length ? `Zmiana zapisana, ale w ${DNI[d][0]} brakuje: ${b.join(", ")}. Kliknij „Uzupełnij braki”.` : "Zmiana zapisana w grafiku. Zero telefonów, zero przepisywania z WhatsAppa.");
+    rysuj();
+  }
+  function odrzuc(p) {
+    p.st = "nie"; czeka.delete(p.kto + p.d); if (p.x.z) czeka.delete(p.x.z + p.d);
+    powiad[p.kto] = { t: "Prośba odrzucona", o: `${DNI[p.d][0]}: zostaje ${H[g[p.kto][p.d]]}` };
+    zdarzenie(`Odrzucono: ${p.opis}. Pracownik dostał powiadomienie.`);
+    teraz("Prośba odrzucona, grafik bez zmian."); rysuj();
+  }
+  function uzupelnij() {
+    const br = braki(); let n = 0;
+    br.forEach((b, d) => b.forEach((pora) => {
+      const z = pora === "rano" ? "R" : "P";
+      const kand = OSOBY.filter((o) => g[o.id][d] === "W").sort((a, c) => g[a.id].filter((x) => x !== "W").length - g[c.id].filter((x) => x !== "W").length)[0];
+      if (kand) { g[kand.id][d] = z; nowe.add(kand.id + d); n++; if (opublikowany) powiad[kand.id] = { t: "Nowa zmiana w grafiku 🔔", o: `${DNI[d][0]} ${DNI[d][1]}: ${H[z]}` };
+        zdarzenie(`System proponuje: ${kand.imie} w ${DNI[d][0]} ${HK[z]} (ma najmniej zmian w tygodniu). Brak uzupełniony.`, "ok"); }
+    }));
+    teraz(n ? "Braki uzupełnione. Teraz opublikuj grafik, a cały zespół dostanie powiadomienie." : "Brak wolnych osób, dodaj kogoś ręcznie.");
+    rysuj();
+  }
+  function opublikuj() {
+    opublikowany = true; nowe.clear();
+    for (const o of OSOBY) powiad[o.id] = { t: "Grafik na 8–13 grudnia 🔔", o: `Twoje zmiany: ${g[o.id].filter((x) => x !== "W").length} w tym tygodniu. Sprawdź w aplikacji.` };
+    zdarzenie("Grafik opublikowany. 4 osoby dostały powiadomienie, każda widzi swoje zmiany w telefonie.", "ok");
+    teraz("Grafik opublikowany. Teraz kliknij dzień w telefonie Ani i zgłoś zmianę.");
+    rysuj();
+  }
+
+  /* autoodtwarzanie (#graj) */
+  const czekaj = (ms) => new Promise((r) => setTimeout(r, ms));
+  let gra = false;
+  async function graj() {
+    if (gra) return; gra = true; reset();
+    await czekaj(1200); uzupelnij();
+    await czekaj(1600); opublikuj();
+    await czekaj(2200); wybrany = "A"; rysuj();
+    await czekaj(1200); otworzArkusz(3);
+    await czekaj(1300); const op = opcje(3).find((x) => x.typ === "zamiana" && x.z === "O") || opcje(3)[0]; const p = zglos(3, op);
+    await czekaj(2200); akceptuj(p);
+    await czekaj(1600); wybrany = "A"; rysuj();
+    await czekaj(2600); wybrany = op.z || "A"; rysuj();
+    gra = false;
+  }
+
+  $("uzupelnij").onclick = uzupelnij; $("opublikuj").onclick = opublikuj; $("reset").onclick = reset; $("graj").onclick = graj;
+  reset();
+  if (location.hash === "#graj") setTimeout(graj, 600);
+})();
+</script>
+<script src="/demo/popup.js?v=4"></script>
+<script>AB24Popup.init({ strona: "demo-grafik", tytul: "Chcesz mieć grafik zespołu w aplikacji?", opis: "Zostaw e-mail. Odezwę się i pokażę, jak przenieść Twój grafik z Excela do aplikacji dla zespołu.", firma: "Nazwa firmy", opoznienie: 45000 });</script>
+</body>
+</html>
