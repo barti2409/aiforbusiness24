@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Asystentka głosowa AI dla salonu — odbiera telefony, gdy Ty pracujesz | aiforbusiness24</title>
-  <meta name="description" content="Asystentka AI odbiera telefony, których nie odbierasz w trakcie zabiegu: podaje ceny z Twojego cennika, odpowiada na pytania i przyjmuje zapisy, także wieczorem i w weekend. Bezpłatny podgląd na Twoim cenniku. Wdrożenie 1 990 zł, 590 zł/mies., bez długiej umowy.">
+  <meta name="description" content="Asystentka AI odbiera telefony, których nie odbierasz w trakcie zabiegu: podaje ceny z Twojego cennika, odpowiada na pytania i przyjmuje zapisy, także wieczorem i w weekend. Bezpłatny podgląd na Twoim cenniku. 590 zł/mies. + wdrożenie 1 990 zł bez długiej umowy albo 847 zł/mies. bez opłaty na start.">
   <link rel="canonical" href="https://aiforbusiness24.com/salony/oferta/">
   <meta property="og:title" content="Asystentka, która odbiera telefon, gdy Ty masz ręce w farbie">
   <meta property="og:description" content="Ceny z Twojego cennika, zapisy, powiadomienia. Bezpłatny podgląd na Twoim cenniku.">
@@ -83,6 +83,9 @@
       position: sticky; top: 90px; background: #0A0A0A; color: #fff; border-radius: 22px; padding: 28px 26px;
       box-shadow: 0 30px 70px -30px rgba(0,0,0,.5);
     }
+    .cena-v .opcje { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-bottom: 20px; border-radius: 999px; background: rgba(255,255,255,.08); }
+    .cena-v .opcje button { border: 0; border-radius: 999px; padding: 9px 6px; font: 600 .8rem/1.2 inherit; font-family: inherit; color: rgba(255,255,255,.7); background: transparent; cursor: pointer; transition: background .2s, color .2s; }
+    .cena-v .opcje button[aria-selected="true"] { background: #fff; color: #0A0A0A; }
     .cena-v .et { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.6); }
     .cena-v .kw { font: 700 3.2rem/1 'Space Grotesk', sans-serif; margin: 12px 0 4px; }
     .cena-v .kw small { font-size: 1.1rem; font-weight: 600; }
@@ -220,7 +223,7 @@
     "name": "Asystentka głosowa AI dla salonu",
     "provider": { "@type": "Organization", "name": "AI for Business 24", "url": "https://aiforbusiness24.com" },
     "areaServed": "PL",
-    "offers": { "@type": "Offer", "price": "1990", "priceCurrency": "PLN", "description": "Wdrożenie 1 990 zł, abonament 590 zł miesięcznie" }
+    "offers": [{ "@type": "Offer", "price": "1990", "priceCurrency": "PLN", "description": "Wdrożenie 1 990 zł, abonament 590 zł miesięcznie, bez umowy na czas określony" }, { "@type": "Offer", "price": "847", "priceCurrency": "PLN", "description": "Abonament 847 zł miesięcznie bez opłaty za wdrożenie, umowa na minimum 6 miesięcy" }]
   }
   </script>
 </head>
@@ -343,18 +346,38 @@
           <div><h3>Zmiany cennika na bieżąco</h3><p>Zmieniasz ceny albo godziny? Piszesz do nas, a asystentka zna nowe dane.</p></div>
         </div>
         <aside class="cena-v">
-          <div class="et">Abonament</div>
-          <div class="kw">590 <small>zł / mies.</small></div>
-          <p>W tym 300 minut rozmów miesięcznie (ok. 150 rozmów). Każda kolejna minuta 1 zł.</p>
-          <div class="et" style="margin-top:18px">Wdrożenie, jednorazowo</div>
-          <div class="kw" style="font-size:2rem">1 990 <small>zł</small></div>
-          <p>Nauczenie asystentki Twojego salonu, numer, przekierowanie i testy przed startem.</p>
-          <ul>
-            <li>📞 Odbiera 24/7, także w weekendy</li>
-            <li>📝 Bez umowy na czas określony</li>
-            <li>↩️ Rezygnujesz z miesięcznym wypowiedzeniem</li>
-            <li>🏢 Dla firm (B2B), faktura</li>
-          </ul>
+          <div class="opcje" role="tablist" aria-label="Sposób płatności">
+            <button type="button" role="tab" aria-selected="true" data-opcja="a">Z wdrożeniem</button>
+            <button type="button" role="tab" aria-selected="false" data-opcja="b">Bez opłaty na start</button>
+          </div>
+          <div class="opcja" data-panel="a">
+            <div class="et">Abonament</div>
+            <div class="kw">590 <small>zł / mies.</small></div>
+            <p>W tym 300 minut rozmów miesięcznie (ok. 150 rozmów). Każda kolejna minuta 1 zł.</p>
+            <div class="et" style="margin-top:18px">Wdrożenie, jednorazowo</div>
+            <div class="kw" style="font-size:2rem">1 990 <small>zł</small></div>
+            <p>Nauczenie asystentki Twojego salonu, numer, przekierowanie i testy przed startem.</p>
+            <ul>
+              <li>📞 Odbiera 24/7, także w weekendy</li>
+              <li>📝 Bez umowy na czas określony</li>
+              <li>↩️ Rezygnujesz z miesięcznym wypowiedzeniem</li>
+              <li>🏢 Dla firm (B2B), faktura</li>
+            </ul>
+          </div>
+          <div class="opcja" data-panel="b" hidden>
+            <div class="et">Abonament</div>
+            <div class="kw">847 <small>zł / mies.</small></div>
+            <p>W tym 300 minut rozmów miesięcznie (ok. 150 rozmów). Każda kolejna minuta 1 zł.</p>
+            <div class="et" style="margin-top:18px">Wdrożenie</div>
+            <div class="kw" style="font-size:2rem">0 <small>zł</small></div>
+            <p>Przygotowanie asystentki, numer, przekierowanie i testy w cenie abonamentu.</p>
+            <ul>
+              <li>📞 Odbiera 24/7, także w weekendy</li>
+              <li>📝 Umowa na minimum 6 miesięcy</li>
+              <li>↩️ Potem rezygnujesz z miesięcznym wypowiedzeniem</li>
+              <li>🏢 Dla firm (B2B), faktura</li>
+            </ul>
+          </div>
           <a href="#" class="btn" data-podglad>Chcę bezpłatny podgląd</a>
           <p style="margin-top:12px;text-align:center;font-size:.82rem">Płacisz dopiero, gdy podgląd Ci się spodoba.</p>
         </aside>
@@ -380,7 +403,7 @@
       <details><summary>Co, jeśli klientka zapyta o coś, czego asystentka nie wie?</summary><p>Nie zgaduje. Jeśli to pilne albo klientka chce rozmawiać z człowiekiem, asystentka może od razu przełączyć ją na wskazany przez Ciebie numer, np. Twoją komórkę. Jeśli nikt nie odbierze, przyjmuje wiadomość, a Ty dostajesz zgłoszenie z prośbą o oddzwonienie.</p></details>
       <details><summary>Ile czasu zajmuje start?</summary><p>Podgląd na Twoim cenniku przygotowujemy zwykle w 1–2 dni robocze. Po Twojej decyzji dopracowujemy asystentkę i ustawiamy przekierowanie.</p></details>
       <details><summary>Co się dzieje po 300 minutach?</summary><p>Asystentka dalej odbiera, a każda kolejna minuta kosztuje 1 zł. 300 minut to około 150 rozmów po 2 minuty.</p></details>
-      <details><summary>Czy mogę zrezygnować?</summary><p>Tak. Nie ma umowy na czas określony: rezygnujesz z miesięcznym wypowiedzeniem, a przekierowanie wyłączasz u operatora jednym kodem.</p></details>
+      <details><summary>Czy mogę zrezygnować?</summary><p>Tak. W opcji z wdrożeniem (590 zł/mies. + 1 990 zł na start) nie ma umowy na czas określony: rezygnujesz z miesięcznym wypowiedzeniem. W opcji bez opłaty na start (847 zł/mies.) umowa obowiązuje minimum 6 miesięcy, potem rezygnujesz z miesięcznym wypowiedzeniem. Przekierowanie wyłączasz u operatora jednym kodem.</p></details>
       <details><summary>Jak wygląda faktura?</summary><p>Fakturę wystawia AI for Business 24 LLC (USA). Podane kwoty to kwoty końcowe, bez doliczanego VAT. Firmy będące czynnymi podatnikami VAT rozliczają je jako import usług, a szczegóły warto potwierdzić z księgową.</p></details>
     </section>
 
@@ -435,5 +458,14 @@
 <script>sledz("ViewContent", { content_name: "salony-oferta", value: 1990, currency: "PLN" });</script>
 <script src="/demo/popup.js?v=4"></script>
 <script>AB24Popup.init({ strona: "salony-oferta", tytul: "Bezpłatny podgląd asystentki na Twoim cenniku", opis: "Zostaw kontakt. Przygotuję asystentkę na cenniku Twojego salonu, zadzwonisz i sprawdzisz. Bez zobowiązań.", firma: "Nazwa salonu lub link do Booksy / Instagrama", opoznienie: 75000, przewiniecie: 4 });</script>
+<script>
+  // Przełącznik sposobu płatności w karcie ceny
+  document.querySelectorAll('.cena-v .opcje button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.cena-v .opcje button').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+      document.querySelectorAll('.cena-v .opcja').forEach(function (p) { p.hidden = p.dataset.panel !== b.dataset.opcja; });
+    });
+  });
+</script>
 </body>
 </html>
