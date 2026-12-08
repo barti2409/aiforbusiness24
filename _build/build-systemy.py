@@ -162,6 +162,7 @@ def stopka():
   </div>
 </footer>
 <script src="/systemy/systemy.js?v={V}" defer></script>
+<script src="/demo/dla.js?v=1" defer></script>
 <script src="/czat-agent.js?v=4" defer></script>
 </body>
 </html>
