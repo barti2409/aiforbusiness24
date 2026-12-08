@@ -88,6 +88,10 @@ nav .tag { margin-left: auto; font-size: 12px; font-weight: 700; padding: 6px 12
 .uwaga { font-size: 13px; color: var(--szary); background: #f4f4f6; border-radius: 14px; padding: 12px 14px; margin-top: 4px }
 /* sekcje */
 section.s { padding: 64px 0 0 }
+.sys-nad { text-align: center; margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent }
+.sys-nazwa { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent }
+.sys-liczba { font: 700 22px/1.2 "Space Grotesk", Inter, sans-serif; margin: 4px 0 6px; letter-spacing: -.02em }
+.sys-liczba em { font-style: normal; font-size: 14px; color: var(--ok); margin-left: 4px }
 section.s h2 { margin: 0; text-align: center; font: 700 clamp(28px, 4.5vw, 42px)/1.08 "Space Grotesk", Inter, sans-serif; letter-spacing: -.03em; text-wrap: balance }
 .siatka { margin-top: 26px; display: grid; gap: 14px; grid-template-columns: repeat(3, minmax(0, 1fr)) }
 @media (max-width: 800px) { .siatka { grid-template-columns: 1fr } }
@@ -189,6 +193,19 @@ footer a { color: var(--ink) }
     </div>
   </section>
 
+  <section class="s system" aria-label="Cały system dla salonu">
+    <p class="sys-nad">A to dopiero początek</p>
+    <h2>Tak wygląda cały system dla <span class="sys-nazwa">Twojego salonu</span></h2>
+    <p style="color:var(--szary);margin:10px auto 18px;text-align:center;max-width:560px">Asystentka to jeden element. Do tego dostajesz panel, który pokazuje, gdzie salon zarabia, a gdzie ucieka mu pieniądz.</p>
+    <div class="siatka">
+      <div class="karta"><div class="ikon">📈</div><h4>Raporty przychodu</h4><div class="sys-liczba">184 320 zł <em>+12%</em></div><p>Ile zarabia każda stylistka i każda usługa, miesiąc do miesiąca. Bez arkuszy w Excelu.</p></div>
+      <div class="karta"><div class="ikon">💌</div><h4>Klientki do odzyskania</h4><div class="sys-liczba">38 osób</div><p>Lista klientek, które przestały przychodzić, i automatyczne zaproszenie SMS z powrotem do salonu.</p></div>
+      <div class="karta"><div class="ikon">🔄</div><h4>Dane z Booksy i Versum</h4><div class="sys-liczba">bez przepisywania</div><p>Przenosimy historię wizyt i klientów z programu, którego używasz dziś. Nic nie zaczynasz od zera.</p></div>
+    </div>
+    <p style="text-align:center;margin:22px 0 0"><a class="btn ciemny" id="sysLink" href="/systemy/salony/">Zobacz cały system →</a></p>
+    <p style="text-align:center;color:var(--szary);font-size:13px;margin:10px 0 0">Liczby w przykładzie są poglądowe.</p>
+  </section>
+
   <section class="s" id="kalkulator" style="scroll-margin-top:20px">
     <h2>Ile tracisz na nieodebranych telefonach?</h2>
     <p style="color:var(--szary);margin:-6px auto 18px;text-align:center;max-width:560px">Przesuń suwaki według swojego salonu. To Twoje liczby, nie nasze obietnice.</p>
@@ -220,6 +237,7 @@ footer a { color: var(--ink) }
 
 <script src="/sledzenie.js?v=1"></script>
 <script src="/demo/dla.js?v=1"></script>
+<script>(function(){var d=new URLSearchParams(location.search).get("dla");if(!d)return;d=d.trim().slice(0,60);if(!d)return;document.querySelector(".sys-nazwa").textContent=d;document.getElementById("sysLink").href="/systemy/salony/?dla="+encodeURIComponent(d);})();</script>
 <script src="/demo/popup.js?v=4"></script>
 <script>AB24Popup.init({ strona: "salony", tytul: "Chcesz taką asystentkę w swoim salonie?", opis: "Zostaw e-mail. Odezwę się, dopytam o Twój cennik i pokażę, jak to wdrożyć u Ciebie.", firma: "Nazwa salonu lub gabinetu", opoznienie: 45000, przewiniecie: 2.6 });</script>
 <script src="https://cdn.jsdelivr.net/npm/@elevenlabs/client@1.35.0/dist/lib.iife.js"></script>
