@@ -5,7 +5,7 @@ Bez nazw prawdziwych firm: na ekranach tylko przykładowe dane."""
 import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = 5
+V = 6
 LOGO = '<svg class="logo-znak" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="116" fill="#0a0a0a"/><circle cx="203" cy="296" r="76" fill="none" stroke="#fff" stroke-width="42"/><rect x="258" y="220" width="42" height="152" rx="21" fill="#fff"/><rect x="336" y="232" width="42" height="140" rx="21" fill="#fff"/><path d="M357 118 C 360.5 149, 374 162.5, 405 166 C 374 169.5, 360.5 183, 357 214 C 353.5 183, 340 169.5, 309 166 C 340 162.5, 353.5 149, 357 118 Z" fill="#fff"/></svg>'
 
 MENU = [("/#jak", "Jak to działa"), ("/systemy/", "Systemy"), ("/agenci/", "Agenci AI"), ("/cennik/", "Cennik"), ("/blog/", "Blog")]
@@ -431,9 +431,13 @@ def strona_zbiorcza():
     <h2 class="h2 rv">Najpierw widzisz system.<br><span class="szary">Potem decydujesz.</span></h2>
     <div class="kroki kroki4">
       <div class="rv"><small>01</small><h3>Rozmowa</h3><p>30–45 minut: jak dziś pracuje firma, gdzie ucieka czas i pieniądze.</p><span class="cena">bezpłatnie</span></div>
-      <div class="rv"><small>02</small><h3>Prototyp na Twoich danych</h3><p>Klikalny system z Twoją nazwą, procesami i danymi. Widzisz go, zanim zdecydujesz.</p><span class="cena">od 1 500 zł, odliczane od wdrożenia</span></div>
-      <div class="rv"><small>03</small><h3>Wdrożenie</h3><p>2–4 tygodnie, stała cena za zakres z prototypu. Przenosimy dane i szkolimy zespół.</p><span class="cena">od 9 900 zł</span></div>
-      <div class="rv"><small>04</small><h3>Opieka i rozwój</h3><p>Hosting, kopie, poprawki, nowe funkcje i wsparcie na WhatsAppie.</p><span class="cena">od 590 zł / mies.</span></div>
+      <div class="rv"><small>02</small><h3>Prototyp na Twoich danych</h3><p>Klikalny system z Twoją nazwą, procesami i danymi. Widzisz go, zanim zdecydujesz.</p><span class="cena">od 990 zł, odliczane od wdrożenia</span></div>
+      <div class="rv"><small>03</small><h3>Wdrożenie</h3><p>Stała cena za zakres z prototypu. Przenosimy dane i szkolimy zespół. Płatność w 2 częściach: na start i po zakończeniu.</p><span class="cena">Start od 5 900 zł · Pełny system od 9 900 zł</span></div>
+      <div class="rv"><small>04</small><h3>Opieka i rozwój</h3><p>Hosting, kopie zapasowe, poprawki i wsparcie na WhatsAppie. Z rozwojem: co miesiąc nowe funkcje.</p><span class="cena">590 zł / mies. · z rozwojem 990 zł</span></div>
+    </div>
+    <div class="pakiety">
+      <div class="rv"><span class="pk-et">Start</span><h3>od 5 900 zł</h3><p>Jeden obszar firmy, np. zapisy online z przypomnieniami i grafikiem albo zlecenia z zadaniami w telefonie pracownika. Wdrożenie ok. tygodnia.</p></div>
+      <div class="rv pk-wyr"><span class="pk-et">Pełny system</span><h3>od 9 900 zł</h3><p>Wszystko, czego potrzebuje firma: rezerwacje, zespół, klienci, płatności, raporty i asystent AI. Wdrożenie 2–4 tygodnie.</p></div>
     </div>
   </div>
 </section>
