@@ -36,10 +36,13 @@
   if (!lista.length) return;
 
   var b = document.body.className, sciezka = location.pathname;
-  var rodzaj = /ak-well|wellness/.test(b + sciezka) ? "well" : /ak-apart|apartamenty/.test(b + sciezka) ? "apart" : /ak-klinika|kliniki/.test(b + sciezka) ? "klinika" : /ak-sprzat|sprzatanie/.test(b + sciezka) ? "sprzat" : /ak-szkola|szkoly/.test(b + sciezka) ? "szkola" : "salon";
+  var rodzaj = /ak-well|wellness/.test(b + sciezka) ? "well" : /ak-apart|apartamenty/.test(b + sciezka) ? "apart" : /ak-klinika|kliniki/.test(b + sciezka) ? "klinika" : /ak-sprzat|sprzatanie/.test(b + sciezka) ? "sprzat" : /ak-szkola|szkoly/.test(b + sciezka) ? "szkola" : /ak-warsztat|warsztaty/.test(b + sciezka) ? "warsztat" : /ak-remont|remonty/.test(b + sciezka) ? "remont" : /ak-catering|catering/.test(b + sciezka) ? "catering" : "salon";
   var T = {
     well: { h: "Wasze pakiety w systemie rezerwacji", btn: "Zarezerwuj pakiet", krok: "Wybierz termin przyjazdu", ok: "Pakiet zarezerwowany i opłacony online. Gość dostał potwierdzenie, a recepcja widzi pobyt i zabiegi w jednym kalendarzu." },
     salon: { h: "Wasze usługi w systemie", btn: "Umów wizytę", krok: "Wybierz dzień wizyty", ok: "Wizyta zapisana. Klientka dostała potwierdzenie i przypomnienie dzień wcześniej, a wizyta jest już w grafiku." },
+    warsztat: { h: "Wasze usługi w systemie zleceń", btn: "Umów serwis", krok: "Wybierz dzień przyjęcia auta", ok: "Termin zarezerwowany. Klient dostał potwierdzenie, a gdy auto będzie gotowe, dostanie SMS." },
+    remont: { h: "Wasze usługi w systemie wycen", btn: "Poproś o wycenę", krok: "Wybierz dzień oględzin", ok: "Oględziny umówione. Klient dostał potwierdzenie, a wycena trafi do niego tego samego dnia." },
+    catering: { h: "Wasza oferta w systemie zamówień", btn: "Zamów", krok: "Wybierz datę eventu", ok: "Zamówienie przyjęte, zaliczka opłacona. Kuchnia i kierowca widzą je już w planie." },
     klinika: { h: "Wasze usługi w systemie zapisów", btn: "Zapisz się", krok: "Wybierz dzień wizyty", ok: "Wizyta zapisana. Pacjent dostał potwierdzenie i przypomnienie dzień wcześniej, a termin jest już w grafiku specjalisty." },
     sprzat: { h: "Wasze usługi w systemie zleceń", btn: "Zamów usługę", krok: "Wybierz dzień", ok: "Zlecenie przyjęte i przypisane do ekipy. Klient dostanie potwierdzenie, a po pracy zdjęcia i raport." },
     szkola: { h: "Wasze kursy w systemie zapisów", btn: "Zapisz się", krok: "Wybierz termin startu", ok: "Zapis przyjęty i opłacony. Kursant dostał potwierdzenie, a lektor widzi go już na liście grupy." },

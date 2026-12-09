@@ -183,6 +183,90 @@ BRANZE = {
     przed=["Zapisy przez telefon, Messengera i formularze", "Płatności sprawdzane ręcznie na wyciągu", "Obecności na kartkach", "Nie wiadomo, które grupy się opłacają"],
     po=["Kursanci zapisują się i płacą online", "Zaległości przypominają się same", "Obecności w telefonie prowadzącego", "Przychód i zapełnienie każdej grupy na jednym ekranie"],
   ),
+  "warsztaty": dict(
+    ak="ak-warsztat", branza="Warsztaty samochodowe i serwisy", tytul_krotki="Warsztaty i serwisy",
+    title="System dla warsztatów samochodowych i serwisów | AI for Business 24",
+    opis="Zlecenia napraw, status dla klienta SMS-em, przypomnienia o przeglądach, części i rozliczenia mechaników w jednym systemie.",
+    odznaka="System dla warsztatów i serwisów",
+    h1='„Czy auto gotowe?”<br><span class="shine">Klient wie sam.</span>',
+    lead="Każde zlecenie ma swój status, a klient dostaje SMS, gdy auto jest gotowe. Mechanicy widzą swoje naprawy w telefonie, a Ty przychód z każdego stanowiska.",
+    ekran="Warsztat · dziś",
+    kpi=[("Auta w serwisie", "12", ""), ("Gotowe dziś", "7", ""), ("Grudzień", "96 400 zł", "+11%")],
+    zdarzenia=[
+      dict(ik="🚗", ak=True, k="Auto gotowe", t="teraz", p="Golf VII · wymiana rozrządu · <em>SMS do klienta wysłany</em>"),
+      dict(ik="🔧", k="Zlecenie przyjęte", t="09:20", p="Octavia · diagnostyka + klocki · stanowisko 2"),
+      dict(ik="📦", ak=True, k="Część zamówiona", t="10:05", p="Pompa wody · dostawa jutro 8:00"),
+      dict(ik="⏰", k="Przypomnienie o przeglądzie", t="wczoraj", p="<em>23 klientów</em> dostało SMS z propozycją terminu"),
+      dict(ik="🧾", ak=True, k="Rozliczenie", t="17:30", p="Robocizna i części gotowe do faktury"),
+    ],
+    chipy=[("🚗", "Auto gotowe", "klient dostał SMS", ""), ("⏰", "Przegląd za miesiąc", "przypomnienie wysłane samo", ""), ("", "Każde zlecenie ma status", "", "ciemny")],
+    funkcje=[
+      ("🔧", "Zlecenia napraw", "Przyjęcie auta, zakres prac, zdjęcia usterek i akceptacja kosztów przez klienta."),
+      ("📲", "Status dla klienta", "SMS, gdy auto jest w naprawie, gotowe albo potrzebna jest zgoda na dodatkowe prace."),
+      ("⏰", "Przypomnienia", "Przegląd, wymiana oleju, opony sezonowe. Klienci wracają, bo ktoś im przypomniał."),
+      ("📦", "Części i magazyn", "Zamówienia części powiązane ze zleceniem, stan magazynu na bieżąco."),
+      ("👨‍🔧", "Mechanicy w telefonie", "Każdy widzi swoje zlecenia na dziś i zaznacza wykonane prace."),
+      ("📊", "Raporty", "Przychód z robocizny i części, obłożenie stanowisk, najlepsi klienci."),
+    ],
+    przed=["Zlecenia na kartkach przyczepionych do kluczyków", "Telefon co chwilę: „czy auto już gotowe?”", "Klienci zapominają o przeglądach i jadą gdzie indziej", "Rozliczenia mechaników liczone ręcznie"],
+    po=["Każde zlecenie ze statusem i historią auta", "Klient dostaje SMS sam, bez dzwonienia", "Przypomnienia sprowadzają klientów z powrotem", "Robocizna i części policzone automatycznie"],
+  ),
+  "remonty": dict(
+    ak="ak-remont", branza="Firmy remontowe i budowlane", tytul_krotki="Remonty i budowy",
+    title="System dla firm remontowych i budowlanych | AI for Business 24",
+    opis="Wyceny, ekipy na kilku budowach, zadania i zdjęcia z budowy w telefonie, materiały i rozliczenia etapów w jednym systemie.",
+    odznaka="System dla firm remontowych i budowlanych",
+    h1='Pięć budów naraz.<br><span class="shine">Wszystko pod kontrolą.</span>',
+    lead="Wyceny w godzinę zamiast tygodnia, ekipy z planem dnia w telefonie, zdjęcia postępu dla inwestora i rozliczenia każdego etapu. Widzisz, która budowa zarabia, a która przepala pieniądze.",
+    ekran="Budowy · ten tydzień",
+    kpi=[("Budowy w toku", "5", ""), ("Etapy do rozliczenia", "3", ""), ("Marża", "24%", "+3 pp")],
+    zdarzenia=[
+      dict(ik="🏗️", ak=True, k="Etap zakończony", t="teraz", p="Łazienka, ul. Lipowa · <em>12 zdjęć</em> wysłanych inwestorowi"),
+      dict(ik="📐", k="Wycena wysłana", t="10:40", p="Remont mieszkania 64 m² · <em>58 400 zł</em>"),
+      dict(ik="🧱", ak=True, k="Materiały", t="09:15", p="Płytki i klej zamówione pod etap 2"),
+      dict(ik="👷", k="Ekipa 2", t="07:30", p="Plan dnia i lista zadań w telefonie"),
+      dict(ik="💰", ak=True, k="Rozliczenie etapu", t="wczoraj", p="Faktura za etap 1 · koszty vs. wycena"),
+    ],
+    chipy=[("📐", "Wycena w godzinę", "z Twoimi stawkami", ""), ("🏗️", "Zdjęcia dla inwestora", "po każdym etapie", ""), ("", "Marża każdej budowy", "", "ciemny")],
+    funkcje=[
+      ("📐", "Wyceny", "Kosztorys ze stawkami i materiałami, gotowa oferta PDF dla klienta tego samego dnia."),
+      ("🏗️", "Budowy i etapy", "Harmonogram każdej budowy, etapy, terminy i kto za co odpowiada."),
+      ("📱", "Ekipy w telefonie", "Plan dnia, zadania, zdjęcia postępu i zgłaszanie problemów prosto z budowy."),
+      ("🧱", "Materiały", "Zamówienia pod etapy, koszty materiałów przypisane do budowy."),
+      ("📸", "Raport dla inwestora", "Zdjęcia i postęp prac wysyłane automatycznie, mniej telefonów."),
+      ("💰", "Rozliczenia i marża", "Koszty kontra wycena dla każdej budowy, etapy gotowe do faktury."),
+    ],
+    przed=["Wyceny pisane wieczorami przez kilka dni", "Ekipy dzwonią po instrukcje, inwestor po zdjęcia", "Materiały zamawiane na ostatnią chwilę", "Dopiero na koniec wiadomo, czy budowa się opłaciła"],
+    po=["Wycena gotowa tego samego dnia", "Ekipy mają plan, inwestor dostaje postęp sam", "Materiały zamawiane pod etapy", "Marża każdej budowy na bieżąco"],
+  ),
+  "catering": dict(
+    ak="ak-catering", branza="Catering i eventy", tytul_krotki="Catering i eventy",
+    title="System dla firm cateringowych i eventowych | AI for Business 24",
+    opis="Zamówienia z wielu kanałów, kalendarz eventów, menu i kalkulacja na osobę, lista zakupów, kuchnia i dostawy w jednym systemie.",
+    odznaka="System dla cateringu i eventów",
+    h1='Zamówienia, menu<br>i dostawy.<br><span class="shine">Jeden kalendarz.</span>',
+    lead="Zamówienia z telefonu, maila i formularza trafiają w jedno miejsce. Kuchnia widzi, co ma przygotować, kierowca, gdzie jechać, a Ty, ile zarabiasz na każdym evencie.",
+    ekran="Catering · ten tydzień",
+    kpi=[("Eventy", "9", ""), ("Porcje", "1 240", ""), ("Grudzień", "142 300 zł", "+18%")],
+    zdarzenia=[
+      dict(ik="🍽️", ak=True, k="Nowe zamówienie", t="teraz", p="Wigilia firmowa · 80 osób · <em>zaliczka opłacona</em>"),
+      dict(ik="📋", k="Lista zakupów", t="08:00", p="Wygenerowana z menu na 3 eventy"),
+      dict(ik="👨‍🍳", ak=True, k="Kuchnia", t="dziś", p="Plan produkcji na jutro · 420 porcji"),
+      dict(ik="🚚", k="Dostawa", t="12:30", p="Kierowca 1 · 2 adresy · potwierdzenie ze zdjęciem"),
+      dict(ik="💰", ak=True, k="Kalkulacja", t="wczoraj", p="Koszt na osobę i marża dla każdego eventu"),
+    ],
+    chipy=[("🍽️", "Zamówienie z zaliczką", "opłacone online", ""), ("📋", "Lista zakupów", "liczy się z menu", ""), ("", "Kuchnia i dostawy w jednym planie", "", "ciemny")],
+    funkcje=[
+      ("🍽️", "Zamówienia", "Telefon, mail, formularz i stali klienci w jednym miejscu, z zaliczką płatną online."),
+      ("📅", "Kalendarz eventów", "Wszystkie eventy i dostawy na jednym grafiku, bez nakładania się terminów."),
+      ("🧮", "Menu i kalkulacja", "Koszt na osobę, marża i oferta dla klienta liczone z Twoich przepisów."),
+      ("📋", "Lista zakupów i produkcja", "Ile czego kupić i ugotować na dany dzień, wyliczone z zamówień."),
+      ("🚚", "Dostawy", "Trasa i adresy dla kierowców, potwierdzenie dostawy ze zdjęciem."),
+      ("📊", "Raporty", "Przychód, koszt i marża każdego eventu i stałego klienta."),
+    ],
+    przed=["Zamówienia w telefonie, mailu i zeszycie", "Lista zakupów liczona ręcznie na kartce", "Kuchnia dopytuje, co dokładnie robić", "Marża eventu znana dopiero po fakcie"],
+    po=["Wszystkie zamówienia w jednym kalendarzu", "Zakupy i produkcja wyliczone z menu", "Kuchnia i kierowcy mają plan w telefonie", "Kalkulacja i marża przed podpisaniem umowy"],
+  ),
 }
 
 def esc(s): return html.escape(s, quote=True)
@@ -245,7 +329,7 @@ def stopka():
   </div>
 </footer>
 <script src="/systemy/systemy.js?v={V}" defer></script>
-<script src="/demo/dla.js?v=4" defer></script>
+<script src="/demo/dla.js?v=5" defer></script>
 <script src="/czat-agent.js?v=4" defer></script>
 </body>
 </html>

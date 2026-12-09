@@ -13,6 +13,9 @@
 .ak-klinika { --ak: #2563EB; --ak-jasny: rgba(37,99,235,.10); }
 .ak-sprzat { --ak: #0891B2; --ak-jasny: rgba(8,145,178,.10); }
 .ak-szkola { --ak: #D97706; --ak-jasny: rgba(217,119,6,.10); }
+.ak-warsztat { --ak: #DC2626; --ak-jasny: rgba(220,38,38,.10); }
+.ak-remont { --ak: #A16207; --ak-jasny: rgba(161,98,7,.10); }
+.ak-catering { --ak: #16A34A; --ak-jasny: rgba(22,163,74,.10); }
 html { scroll-behavior: smooth; }
 body { background: #fff; color: var(--ink); font-family: 'Inter', system-ui, sans-serif; line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
