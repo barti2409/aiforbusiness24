@@ -36,10 +36,13 @@
   if (!lista.length) return;
 
   var b = document.body.className, sciezka = location.pathname;
-  var rodzaj = /ak-well|wellness/.test(b + sciezka) ? "well" : /ak-apart|apartamenty/.test(b + sciezka) ? "apart" : "salon";
+  var rodzaj = /ak-well|wellness/.test(b + sciezka) ? "well" : /ak-apart|apartamenty/.test(b + sciezka) ? "apart" : /ak-klinika|kliniki/.test(b + sciezka) ? "klinika" : /ak-sprzat|sprzatanie/.test(b + sciezka) ? "sprzat" : /ak-szkola|szkoly/.test(b + sciezka) ? "szkola" : "salon";
   var T = {
     well: { h: "Wasze pakiety w systemie rezerwacji", btn: "Zarezerwuj pakiet", krok: "Wybierz termin przyjazdu", ok: "Pakiet zarezerwowany i opłacony online. Gość dostał potwierdzenie, a recepcja widzi pobyt i zabiegi w jednym kalendarzu." },
     salon: { h: "Wasze usługi w systemie", btn: "Umów wizytę", krok: "Wybierz dzień wizyty", ok: "Wizyta zapisana. Klientka dostała potwierdzenie i przypomnienie dzień wcześniej, a wizyta jest już w grafiku." },
+    klinika: { h: "Wasze usługi w systemie zapisów", btn: "Zapisz się", krok: "Wybierz dzień wizyty", ok: "Wizyta zapisana. Pacjent dostał potwierdzenie i przypomnienie dzień wcześniej, a termin jest już w grafiku specjalisty." },
+    sprzat: { h: "Wasze usługi w systemie zleceń", btn: "Zamów usługę", krok: "Wybierz dzień", ok: "Zlecenie przyjęte i przypisane do ekipy. Klient dostanie potwierdzenie, a po pracy zdjęcia i raport." },
+    szkola: { h: "Wasze kursy w systemie zapisów", btn: "Zapisz się", krok: "Wybierz termin startu", ok: "Zapis przyjęty i opłacony. Kursant dostał potwierdzenie, a lektor widzi go już na liście grupy." },
     apart: { h: "Wasze apartamenty w systemie", btn: "Sprawdź termin", krok: "Wybierz datę przyjazdu", ok: "Rezerwacja przyjęta. Termin zablokował się w Booking i Airbnb, a ekipa sprzątająca dostała zadanie." }
   }[rodzaj];
 
