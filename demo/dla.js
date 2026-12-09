@@ -5,6 +5,11 @@
 (function () {
   var q = new URLSearchParams(location.search);
   var dla = (q.get("dla") || "").trim().slice(0, 60);
+  // ?r=<id firmy z panelu> → panel zapisuje „otworzył demo” i wysyła Bartkowi powiadomienie (09.12.2026).
+  var r = q.get("r");
+  if (r && /^[0-9a-f-]{36}$/i.test(r) && !/podglad|localhost/.test(location.host)) {
+    try { fetch("https://panel.aiforbusiness24.com/api/demo/otwarcie?r=" + r, { mode: "no-cors", keepalive: true }).catch(function () {}); } catch (e) {}
+  }
   var h1 = document.querySelector("h1");
   if (dla && h1) {
     var p = document.createElement("div");
