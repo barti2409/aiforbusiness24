@@ -5,7 +5,7 @@ Bez nazw prawdziwych firm: na ekranach tylko przykładowe dane."""
 import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = 4
+V = 5
 LOGO = '<svg class="logo-znak" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="116" fill="#0a0a0a"/><circle cx="203" cy="296" r="76" fill="none" stroke="#fff" stroke-width="42"/><rect x="258" y="220" width="42" height="152" rx="21" fill="#fff"/><rect x="336" y="232" width="42" height="140" rx="21" fill="#fff"/><path d="M357 118 C 360.5 149, 374 162.5, 405 166 C 374 169.5, 360.5 183, 357 214 C 353.5 183, 340 169.5, 309 166 C 340 162.5, 353.5 149, 357 118 Z" fill="#fff"/></svg>'
 
 MENU = [("/#jak", "Jak to działa"), ("/systemy/", "Systemy"), ("/agenci/", "Agenci AI"), ("/cennik/", "Cennik"), ("/blog/", "Blog")]
@@ -99,6 +99,89 @@ BRANZE = {
     ],
     przed=["Wyniki „na oko” albo z eksportu do Excela", "Nie wiesz, którzy klienci odeszli i dlaczego", "Program do rezerwacji nie pokazuje tego, czego potrzebujesz", "Raporty robione wieczorami, ręcznie"],
     po=["Wszystkie liczby salonu na jednym ekranie", "Lista klientów do odzyskania co tydzień", "Dane przeniesione z obecnego programu", "Pytasz asystenta AI i masz odpowiedź od razu"],
+  ),  "kliniki": dict(
+    ak="ak-klinika", branza="Kliniki i gabinety", tytul_krotki="Kliniki i gabinety",
+    title="System dla klinik i gabinetów (fizjoterapia, stomatologia, weterynaria) | AI for Business 24",
+    opis="Grafik specjalistów i gabinetów, rejestracja online, przypomnienia SMS, karta pacjenta i raporty przychodu w jednym systemie.",
+    odznaka="System dla klinik i gabinetów",
+    h1='Pełny grafik.<br><span class="shine">Zero pustych godzin.</span>',
+    lead="Pacjenci zapisują się sami, dostają przypomnienia i rzadziej nie przychodzą. Rejestracja widzi grafik wszystkich specjalistów i gabinetów, a Ty przychód każdego z nich.",
+    ekran="Rejestracja · dziś",
+    kpi=[("Wizyty dziś", "46", ""), ("Nieobecności", "2%", "−7 pp"), ("Obłożenie", "91%", "+8%")],
+    zdarzenia=[
+      dict(ik="📅", ak=True, k="Rejestracja online", t="teraz", p="Fizjoterapia · wt 16:30 · pierwsza wizyta"),
+      dict(ik="💬", k="Przypomnienie SMS", t="wczoraj", p="<em>38 pacjentów</em> potwierdziło jutrzejszą wizytę"),
+      dict(ik="🔄", ak=True, k="Zwolnione miejsce", t="09:12", p="Termin 11:00 zaproponowany osobie z listy oczekujących"),
+      dict(ik="🩺", k="Karta pacjenta", t="08:40", p="Plan leczenia i notatki z poprzednich wizyt"),
+      dict(ik="📊", ak=True, k="Raport miesiąca", t="1 grudnia", p="Przychód każdego specjalisty i gabinetu"),
+    ],
+    chipy=[("📅", "Zapis online 24/7", "bez dzwonienia na rejestrację", ""), ("💬", "Mniej nieobecności", "przypomnienia i potwierdzenia SMS", ""), ("", "Grafik całej przychodni", "", "ciemny")],
+    funkcje=[
+      ("📅", "Grafik specjalistów", "Wszyscy specjaliści i gabinety w jednym widoku, z przerwami i urlopami."),
+      ("🌐", "Zapis online", "Pacjent sam wybiera termin na stronie albo w wiadomości od asystenta AI."),
+      ("💬", "Przypomnienia i potwierdzenia", "SMS i e-mail przed wizytą. Odwołany termin od razu trafia do kolejnej osoby."),
+      ("🩺", "Karta pacjenta", "Historia wizyt, plan leczenia, notatki i pliki w jednym miejscu."),
+      ("💳", "Płatności i pakiety", "Zadatki, pakiety wizyt i rozliczenia, bez zeszytu przy recepcji."),
+      ("📊", "Raporty", "Przychód i obłożenie każdego specjalisty, gabinetu i usługi."),
+    ],
+    przed=["Telefon dzwoni cały dzień, rejestracja nie nadąża", "Puste godziny po nieodwołanych wizytach", "Grafik w kilku miejscach naraz", "Wyniki liczone ręcznie na koniec miesiąca"],
+    po=["Pacjenci zapisują się sami, także wieczorem", "Przypomnienia ograniczają nieobecności", "Jeden grafik dla całej przychodni", "Przychód każdego specjalisty na bieżąco"],
+  ),
+  "sprzatanie": dict(
+    ak="ak-sprzat", branza="Firmy sprzątające i serwisowe", tytul_krotki="Sprzątanie i serwis",
+    title="System dla firm sprzątających i serwisowych | AI for Business 24",
+    opis="Zlecenia, grafik ekip, zadania w telefonie pracownika ze zdjęciami, rozliczenia z klientami i godziny pracy w jednym systemie.",
+    odznaka="System dla firm sprzątających i serwisowych",
+    h1='Każda ekipa wie,<br><span class="shine">gdzie jechać.</span>',
+    lead="Zlecenia trafiają do grafiku, ekipa ma zadania i listę kontrolną w telefonie, a klient dostaje zdjęcia po skończonej pracy. Rozliczenia i godziny liczą się same.",
+    ekran="Zlecenia · dziś",
+    kpi=[("Zlecenia dziś", "27", ""), ("Ekipy w terenie", "8", ""), ("Grudzień", "84 600 zł", "+14%")],
+    zdarzenia=[
+      dict(ik="🧹", ak=True, k="Zlecenie zakończone", t="teraz", p="Biuro, ul. Prosta · lista kontrolna ✓ · <em>6 zdjęć</em>"),
+      dict(ik="📍", k="Ekipa 3 na miejscu", t="10:42", p="Start pracy potwierdzony w telefonie"),
+      dict(ik="📅", ak=True, k="Nowe zlecenie", t="09:15", p="Sprzątanie po remoncie · czwartek · przypisane do ekipy 2"),
+      dict(ik="⏱", k="Godziny pracy", t="tydzień", p="Ewidencja każdego pracownika liczona automatycznie"),
+      dict(ik="🧾", ak=True, k="Rozliczenie klienta", t="1 grudnia", p="Zestawienie usług i faktura dla <em>14 klientów</em>"),
+    ],
+    chipy=[("🧹", "Zlecenie zakończone", "zdjęcia wysłane klientowi", ""), ("📅", "Grafik ekip", "kto, gdzie i o której", ""), ("", "Wszystko w telefonie pracownika", "", "ciemny")],
+    funkcje=[
+      ("📅", "Grafik ekip", "Zlecenia stałe i jednorazowe przypisane do ludzi, z dojazdami i godzinami."),
+      ("📱", "Zadania w telefonie", "Pracownik widzi adres, zakres i listę kontrolną, a na koniec dodaje zdjęcia."),
+      ("📸", "Raport dla klienta", "Klient automatycznie dostaje potwierdzenie i zdjęcia wykonanej pracy."),
+      ("⏱", "Godziny i wypłaty", "Ewidencja czasu pracy każdej osoby, gotowa do rozliczenia."),
+      ("🧾", "Rozliczenia z klientami", "Zestawienia usług za miesiąc i dane do faktur bez przepisywania."),
+      ("💬", "Zgłoszenia i reklamacje", "Klient zgłasza problem, ekipa dostaje zadanie z terminem."),
+    ],
+    przed=["Grafik w arkuszu i ciągłe telefony do ekip", "Klient pyta, czy praca była zrobiona", "Godziny pracy zbierane z kartek i wiadomości", "Rozliczenia z klientami na koniec miesiąca ręcznie"],
+    po=["Każda ekipa ma plan dnia w telefonie", "Zdjęcia i potwierdzenie idą do klienta same", "Ewidencja godzin liczy się automatycznie", "Rozliczenia gotowe jednym kliknięciem"],
+  ),
+  "szkoly": dict(
+    ak="ak-szkola", branza="Szkoły językowe, tańca i kursy", tytul_krotki="Szkoły i kursy",
+    title="System dla szkół językowych, tańca i kursów | AI for Business 24",
+    opis="Grupy, zapisy online, obecności, płatności cykliczne i przypomnienia o zaległościach, grafik sal i lektorów w jednym systemie.",
+    odznaka="System dla szkół i kursów",
+    h1='Zapisy, obecności<br>i płatności.<br><span class="shine">Same się liczą.</span>',
+    lead="Kursanci zapisują się online i płacą cyklicznie, lektorzy sprawdzają obecność w telefonie, a Ty widzisz, kto zalega z płatnością i które grupy się zapełniają.",
+    ekran="Szkoła · ten tydzień",
+    kpi=[("Kursanci", "312", "+24"), ("Opłacone", "94%", "+6 pp"), ("Grupy", "28", "")],
+    zdarzenia=[
+      dict(ik="📝", ak=True, k="Zapis online", t="teraz", p="Angielski B1 · wieczorowa · <em>ostatnie miejsce</em>"),
+      dict(ik="✅", k="Obecność", t="18:05", p="Grupa Salsa 2 · 11 z 12 osób · sprawdzone w telefonie"),
+      dict(ik="💳", ak=True, k="Płatność cykliczna", t="1 grudnia", p="<em>286 opłat</em> pobranych automatycznie"),
+      dict(ik="⏰", k="Przypomnienie o płatności", t="3 grudnia", p="Wysłane do 9 osób z zaległością"),
+      dict(ik="🏫", ak=True, k="Grafik sal", t="tydzień", p="Sala 2 wolna we wtorki 19:00 · nowa grupa?"),
+    ],
+    chipy=[("📝", "Zapisy online", "grupy zapełniają się same", ""), ("💳", "Płatności cykliczne", "mniej zaległości", ""), ("", "Obecności w telefonie lektora", "", "ciemny")],
+    funkcje=[
+      ("📝", "Zapisy online", "Kursant wybiera grupę i poziom, podpisuje regulamin i płaci, bez maili w tę i z powrotem."),
+      ("💳", "Płatności cykliczne", "Opłaty miesięczne pobierane automatycznie, przypomnienia dla zalegających."),
+      ("✅", "Obecności w telefonie", "Lektor albo instruktor zaznacza obecność jednym kliknięciem."),
+      ("🏫", "Grafik sal i prowadzących", "Kto, gdzie i kiedy prowadzi zajęcia, bez nakładających się terminów."),
+      ("👤", "Konto kursanta i rodzica", "Plan zajęć, płatności, odrabianie lekcji i wiadomości od szkoły."),
+      ("📊", "Raporty", "Zapełnienie grup, przychód i odpływ kursantów miesiąc do miesiąca."),
+    ],
+    przed=["Zapisy przez telefon, Messengera i formularze", "Płatności sprawdzane ręcznie na wyciągu", "Obecności na kartkach", "Nie wiadomo, które grupy się opłacają"],
+    po=["Kursanci zapisują się i płacą online", "Zaległości przypominają się same", "Obecności w telefonie prowadzącego", "Przychód i zapełnienie każdej grupy na jednym ekranie"],
   ),
 }
 
@@ -162,7 +245,7 @@ def stopka():
   </div>
 </footer>
 <script src="/systemy/systemy.js?v={V}" defer></script>
-<script src="/demo/dla.js?v=1" defer></script>
+<script src="/demo/dla.js?v=3" defer></script>
 <script src="/czat-agent.js?v=4" defer></script>
 </body>
 </html>
@@ -268,30 +351,51 @@ def mini(b, slug, p):
     return f'<a href="/systemy/{slug}/" class="ekran {b["ak"]}" data-p="{p}"><div class="ekran-gora"><i></i><i></i><i></i><b>{b["ekran"]}</b><span class="live"><span class="kropka-live"></span>na żywo</span></div><div class="mini"><h4>{tytul}</h4>{wiersze}</div></a>'
 
 def strona_zbiorcza():
-    kafle = "".join(f'''<a href="/systemy/{s}/" class="kafel {b["ak"]} rv"><span class="branza">{b["branza"]}</span><h3>{b["tytul_krotki"]}</h3><p>{b["opis"].split(".")[0]}.</p><ul>{"".join(f"<li>{f[1]}</li>" for f in b["funkcje"][:4])}</ul><span class="dalej">Zobacz system →</span></a>''' for s, b in BRANZE.items())
-    stos = "".join(mini(b, s, p) for p, (s, b) in enumerate(BRANZE.items()))
-    wspolne = [("🔗", "Jeden kalendarz", "Wszystkie kanały rezerwacji w jednym grafiku."),
-               ("💬", "Asystent AI", "Odpowiada klientom i odpowiada na Twoje pytania o firmę."),
+    # Strona sprzedaży usługi (09.12.2026): systemy szyte na miarę dla wielu branż, case studies bez nazw firm, proces z cenami, kalkulator.
+    kafle = "".join(f'''<a href="/systemy/{s}/" class="kafel {b["ak"]} rv"><span class="branza">{b["branza"]}</span><h3>{b["tytul_krotki"]}</h3><p>{b["opis"].split(".")[0]}.</p><ul>{"".join(f"<li>{f[1]}</li>" for f in b["funkcje"][:4])}</ul><span class="dalej">Zobacz przykład →</span></a>''' for s, b in BRANZE.items())
+    stos = "".join(mini(b, s, p) for p, (s, b) in enumerate(list(BRANZE.items())[:3]))
+    wspolne = [("🔗", "Kalendarz i rezerwacje", "Wszystkie kanały w jednym grafiku, bez podwójnych terminów."),
+               ("👥", "Klienci i zespół", "Konta klientów, zadania dla pracowników w telefonie."),
                ("📊", "Raporty", "Liczby, które naprawdę coś mówią, bez Excela."),
                ("✉️", "Automatyczne wiadomości", "Przypomnienia, potwierdzenia i zaproszenia same wychodzą."),
-               ("📱", "Na telefonie", "Działa jak aplikacja, bez instalowania ze sklepu.")]
+               ("💬", "Asystent AI", "Odpowiada klientom i na Twoje pytania o firmę."),
+               ("🔄", "Przeniesienie danych", "Z Excela, Booksy, Versum, Beds24 i innych programów.")]
     w = "".join(f'<div class="rv"><span>{a}</span><b>{t}</b><p>{p}</p></div>' for a, t, p in wspolne)
-    opis = "Budujemy systemy szyte na miarę branży: zarządzanie apartamentami, rezerwacje dla wellness i SPA, raporty dla salonów. Jeden system zamiast pięciu aplikacji."
-    return f'''{glowa("Systemy szyte na miarę: apartamenty, wellness, salony | AI for Business 24", opis, "/systemy/")}
+    case = [
+      ("apartamenty", "ak-apart", "Najem krótkoterminowy · Phuket", "Firma zarządzająca ponad 100 apartamentami",
+       "Rezerwacje z Booking.com i Airbnb, sprzątanie, check-iny i rozliczenia z właścicielami w kilku aplikacjach i arkuszach.",
+       "Jeden panel: wspólny kalendarz kanałów, zadania dla ekipy w telefonie, instrukcje dla gości i raporty dla właścicieli.",
+       ["100+ apartamentów w jednym systemie", "Kalendarze Booking.com i Airbnb zsynchronizowane", "Raporty dla właścicieli wysyłane automatycznie"]),
+      ("wellness", "ak-well", "Wellness i noclegi · Polska", "Kompleks wellness z noclegami i zabiegami",
+       "Pakiety ustalane w wiadomościach, zabiegi w Booksy, noclegi w Booking.com, karnety i bony bez sprzedaży online.",
+       "System, w którym klient sam rezerwuje pakiet i płaci online, konto klienta z karnetami i jeden kalendarz dla recepcji.",
+       ["Klikalny prototyp całego systemu przed decyzją", "Wdrożenie zaplanowane na 2 tygodnie", "Booksy, Booking.com i strona w jednym grafiku"]),
+      ("salony", "ak-salon", "Salony fryzjerskie · Warszawa", "Salony z wieloletnią historią w Versum",
+       "Wyniki salonu z eksportów do Excela, brak wiedzy, które klientki przestały przychodzić i ile zarabia każde stanowisko.",
+       "Panel raportów na danych przeniesionych z Versum: przychód stylistek i usług, klientki do odzyskania, asystent AI.",
+       ["Ponad 20 tys. klientów przeniesionych z historią wizyt", "Przychód każdej stylistki i usługi dzień po dniu", "Kilka salonów w jednym panelu"]),
+    ]
+    karty = "".join(f'''<a href="/systemy/{sl}/" class="case {ak} rv"><span class="branza">{br}</span><h3>{t}</h3>
+      <div class="case-wiersz"><b>Problem</b><p>{pr}</p></div><div class="case-wiersz"><b>Co zbudowaliśmy</b><p>{co}</p></div>
+      <ul class="case-liczby">{"".join(f"<li>{x}</li>" for x in li)}</ul><span class="dalej">Zobacz, jak wygląda →</span></a>''' for sl, ak, br, t, pr, co, li in case)
+    dlakogo = ["Kliniki i gabinety", "Firmy sprzątające i serwisowe", "Szkoły językowe i tańca", "Salony beauty", "Siłownie, SPA i wellness", "Najem krótkoterminowy", "Warsztaty i serwisy", "Firmy remontowe", "Catering i eventy", "Przedszkola i żłobki", "Zarządcy nieruchomości"]
+    chipy = "".join(f'<span>{x}</span>' for x in dlakogo)
+    opis = "Budujemy wewnętrzne systemy szyte na miarę firm usługowych: grafik, rezerwacje, zespół w telefonie, klienci, płatności i raporty w jednym miejscu. Prototyp na Twoich danych przed decyzją."
+    return f'''{glowa("Systemy szyte na miarę dla firm usługowych | AI for Business 24", opis, "/systemy/")}
 <body>
 {nawigacja()}
 <main>
 <section class="hero">
   <div class="shell">
     <div class="rv">
-      <span class="odznaka"><span class="kropka-live"></span>Systemy szyte na miarę branży</span>
+      <span class="odznaka"><span class="kropka-live"></span>Wewnętrzne systemy dla firm usługowych</span>
       <h1>Jeden system<br>zamiast <span class="shine" style="--ak:#0A0A0A">pięciu<br>aplikacji.</span></h1>
-      <p class="lead">Budujemy systemy dopasowane do tego, jak naprawdę działa Twoja firma: rezerwacje, kalendarze, konta klientów, raporty i asystent AI w jednym miejscu.</p>
+      <p class="lead">Budujemy system dopasowany do tego, jak naprawdę działa Twoja firma: grafik, rezerwacje, zespół w telefonie, klienci, płatności i raporty. Zamiast Excela, WhatsAppa i kilku programów naraz.</p>
       <div class="hero-cta">
-        <a href="/#contact" class="btn btn-ink">Umów bezpłatną konsultację</a>
-        <a href="#branze" class="btn btn-line">Zobacz systemy</a>
+        <a href="/#contact" class="btn btn-ink">Umów bezpłatną rozmowę</a>
+        <a href="#case" class="btn btn-line">Zobacz realizacje</a>
       </div>
-      <p class="hero-drobne">Prototyp na Twoich danych przed decyzją · wdrożenie pod klucz · opieka po starcie</p>
+      <p class="hero-drobne">Prototyp na Twoich danych przed decyzją · wdrożenie w 2–4 tygodnie · opieka po starcie</p>
     </div>
     <div class="ekran-wrap rv" style="transition-delay:.15s">
       <div class="stos">{stos}</div>
@@ -299,15 +403,73 @@ def strona_zbiorcza():
   </div>
 </section>
 
-<section class="sekcja szara" id="branze">
+<section class="sekcja">
   <div class="shell">
-    <p class="eyebrow rv">Branże</p>
-    <h2 class="h2 rv">Trzy branże.<br><span class="szary">Ten sam efekt: wszystko w jednym miejscu.</span></h2>
-    <div class="kafle">{kafle}</div>
+    <p class="eyebrow rv">Dla kogo</p>
+    <h2 class="h2 rv">Firmy, w których dużo się dzieje.<br><span class="szary">5–50 osób, terminy, zlecenia, ludzie w terenie.</span></h2>
+    <div class="dlakogo rv">{chipy}</div>
+    <div class="znaki rv">
+      <div><b>Pracujecie na Excelu, WhatsAppie i kilku aplikacjach naraz</b></div>
+      <div><b>Właściciel gasi pożary zamiast patrzeć na liczby</b></div>
+      <div><b>Ten sam problem wraca co tydzień i nikt go nie mierzy</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="sekcja szara" id="case">
+  <div class="shell">
+    <p class="eyebrow rv">Realizacje</p>
+    <h2 class="h2 rv">Trzy różne branże.<br><span class="szary">Ten sam sposób pracy.</span></h2>
+    <div class="casy">{karty}</div>
+    <p class="drobne rv">Nazw klientów nie podajemy. Ekrany w przykładach pokazują dane poglądowe.</p>
   </div>
 </section>
 
 <section class="sekcja">
+  <div class="shell">
+    <p class="eyebrow rv">Jak pracujemy</p>
+    <h2 class="h2 rv">Najpierw widzisz system.<br><span class="szary">Potem decydujesz.</span></h2>
+    <div class="kroki kroki4">
+      <div class="rv"><small>01</small><h3>Rozmowa</h3><p>30–45 minut: jak dziś pracuje firma, gdzie ucieka czas i pieniądze.</p><span class="cena">bezpłatnie</span></div>
+      <div class="rv"><small>02</small><h3>Prototyp na Twoich danych</h3><p>Klikalny system z Twoją nazwą, procesami i danymi. Widzisz go, zanim zdecydujesz.</p><span class="cena">od 1 500 zł, odliczane od wdrożenia</span></div>
+      <div class="rv"><small>03</small><h3>Wdrożenie</h3><p>2–4 tygodnie, stała cena za zakres z prototypu. Przenosimy dane i szkolimy zespół.</p><span class="cena">od 9 900 zł</span></div>
+      <div class="rv"><small>04</small><h3>Opieka i rozwój</h3><p>Hosting, kopie, poprawki, nowe funkcje i wsparcie na WhatsAppie.</p><span class="cena">od 590 zł / mies.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sekcja szara" id="kalkulator">
+  <div class="shell">
+    <p class="eyebrow rv">Kalkulator</p>
+    <h2 class="h2 rv">Ile kosztuje Cię dzisiejszy chaos?<br><span class="szary">Twoje liczby, nie nasze obietnice.</span></h2>
+    <div class="kalk rv">
+      <div class="kalk-pola">
+        <label>Osoby, które koordynują pracę (recepcja, biuro, Ty) <b id="kOsobyW">3</b><input type="range" id="kOsoby" min="1" max="20" value="3"></label>
+        <label>Godziny tygodniowo na osobę na ręczną robotę (telefony, grafik, Excel, przepisywanie) <b id="kGodzW">8 h</b><input type="range" id="kGodz" min="1" max="30" value="8"></label>
+        <label>Koszt godziny pracy <b id="kStawkaW">50 zł</b><input type="range" id="kStawka" min="25" max="200" step="5" value="50"></label>
+        <label>Klienci tracone w miesiącu (nieodebrany telefon, zapomniany termin, brak przypomnienia) <b id="kKlienciW">10</b><input type="range" id="kKlienci" min="0" max="100" value="10"></label>
+        <label>Średnia wartość klienta / zlecenia <b id="kWartoscW">250 zł</b><input type="range" id="kWartosc" min="50" max="3000" step="50" value="250"></label>
+      </div>
+      <div class="kalk-wynik" aria-live="polite">
+        <div class="kalk-et">Miesięcznie tracisz około</div>
+        <div class="kalk-kw" id="kWynik">–</div>
+        <p id="kRozbicie"></p>
+        <p class="kalk-por">System z opieką od 590 zł miesięcznie. <span id="kZwrot"></span></p>
+        <a href="/#contact" class="btn btn-ink">Porozmawiajmy o Twojej firmie</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sekcja" id="branze">
+  <div class="shell">
+    <p class="eyebrow rv">Przykłady systemów</p>
+    <h2 class="h2 rv">Zobacz, jak to wygląda<br><span class="szary">w różnych branżach.</span></h2>
+    <div class="kafle">{kafle}</div>
+  </div>
+</section>
+
+<section class="sekcja szara">
   <div class="shell">
     <p class="eyebrow rv">W każdym systemie</p>
     <h2 class="h2 rv">Fundament, który już działa.<br><span class="szary">Reszta pod Ciebie.</span></h2>
@@ -315,26 +477,30 @@ def strona_zbiorcza():
   </div>
 </section>
 
-<section class="sekcja szara">
-  <div class="shell">
-    <p class="eyebrow rv">Jak pracujemy</p>
-    <h2 class="h2 rv">Najpierw widzisz.<br><span class="szary">Potem decydujesz.</span></h2>
-    <div class="kroki">
-      <div class="rv"><small>01</small><h3>Rozmowa</h3><p>Pokazujesz, jak dziś pracuje Twoja firma i co zabiera najwięcej czasu.</p></div>
-      <div class="rv"><small>02</small><h3>Prototyp</h3><p>Dostajesz klikalny prototyp całego systemu, zanim podejmiesz decyzję.</p></div>
-      <div class="rv"><small>03</small><h3>Wdrożenie i opieka</h3><p>Przenosimy dane, szkolimy zespół i zostajemy z Tobą po starcie.</p></div>
-    </div>
-  </div>
-</section>
-
 <section class="shell rv" style="margin-top:110px">
   <div class="cta-box">
-    <h2>Masz firmę w innej branży?</h2>
-    <p>Fundament jest ten sam. Opowiedz, jak pracujecie, a pokażemy, jak mógłby wyglądać system dla Ciebie.</p>
-    <a href="/#contact" class="btn">Umów bezpłatną konsultację</a>
+    <h2>Twojej branży nie ma na liście?</h2>
+    <p>Fundament jest ten sam. Opowiedz w 30 minut, jak pracujecie, a pokażemy, jak mógłby wyglądać system dla Ciebie.</p>
+    <a href="/#contact" class="btn">Umów bezpłatną rozmowę</a>
   </div>
 </section>
 </main>
+<script>
+(function () {{
+  var $ = function (id) {{ return document.getElementById(id); }};
+  var zl = function (v) {{ return Math.round(v).toLocaleString("pl-PL") + " zł"; }};
+  function licz() {{
+    var o = +$("kOsoby").value, g = +$("kGodz").value, st = +$("kStawka").value, k = +$("kKlienci").value, w = +$("kWartosc").value;
+    $("kOsobyW").textContent = o; $("kGodzW").textContent = g + " h"; $("kStawkaW").textContent = st + " zł"; $("kKlienciW").textContent = k; $("kWartoscW").textContent = zl(w);
+    var czas = o * g * 4.3 * st * 0.6, klienci = k * w * 0.5, razem = czas + klienci;
+    $("kWynik").textContent = zl(razem);
+    $("kRozbicie").textContent = "Czas zespołu: " + zl(czas) + " (zakładamy, że system przejmie 60% ręcznej roboty) · utraceni klienci: " + zl(klienci) + " (zakładamy, że odzyskasz połowę).";
+    $("kZwrot").textContent = razem > 590 ? "To ok. " + Math.max(1, Math.round(razem / 590)) + "× więcej niż abonament." : "";
+  }}
+  ["kOsoby", "kGodz", "kStawka", "kKlienci", "kWartosc"].forEach(function (id) {{ $(id).addEventListener("input", licz); }});
+  licz();
+}})();
+</script>
 {stopka()}'''
 
 def zapisz(sciezka, tresc):
